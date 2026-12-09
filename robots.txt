@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nursehub-eg.vercel.app/sitemap.xml
