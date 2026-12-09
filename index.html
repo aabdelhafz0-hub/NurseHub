@@ -1342,7 +1342,7 @@
           <div style="animation-delay: ${i * 85}ms" class="stagger-item bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden card-hover group">
             <div class="relative h-48 bg-gradient-to-br from-medical-700 to-slate-800 flex items-center justify-center overflow-hidden">
               ${cleanUrl(videoThumb(v))?`<img src="${safeUrl(videoThumb(v))}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
-              <button onclick="openVideoModal(${JSON.stringify(String(v.title||''))},${JSON.stringify(String(v.description||''))},${JSON.stringify(String(v.video_url||''))})" class="relative z-10 w-16 h-16 rounded-full bg-medical-500 hover:bg-medical-400 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 active:scale-95">
+              <button onclick="openVideoModal(${safe(JSON.stringify(String(v.title||'')))},${safe(JSON.stringify(String(v.description||'')))},${safe(JSON.stringify(String(v.video_url||'')))})" class="relative z-10 w-16 h-16 rounded-full bg-medical-500 hover:bg-medical-400 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 active:scale-95">
                 <i class="fa-solid fa-play text-xl mr-0.5"></i>
               </button>
               <span class="absolute bottom-3 right-3 bg-black/75 backdrop-blur-sm text-xs px-2.5 py-1 rounded-lg font-semibold">${safe(v.duration||'')}</span>
