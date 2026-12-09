@@ -1341,7 +1341,7 @@
         host.innerHTML=rows.length?rows.map((v, i)=>`
           <div style="animation-delay: ${i * 85}ms" class="stagger-item bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden card-hover group">
             <div class="relative h-48 bg-gradient-to-br from-medical-700 to-slate-800 flex items-center justify-center overflow-hidden">
-              ${cleanUrl(v.thumbnail_url)?`<img src="${safeUrl(v.thumbnail_url)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
+              ${cleanUrl(videoThumb(v))?`<img src="${safeUrl(videoThumb(v))}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
               <button onclick="openVideoModal(${JSON.stringify(String(v.title||''))},${JSON.stringify(String(v.description||''))},${JSON.stringify(String(v.video_url||''))})" class="relative z-10 w-16 h-16 rounded-full bg-medical-500 hover:bg-medical-400 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 active:scale-95">
                 <i class="fa-solid fa-play text-xl mr-0.5"></i>
               </button>
@@ -1358,11 +1358,34 @@
       function openVideoModal(title,desc,url=''){
         document.getElementById('modal-video-title').innerText=title;
         const box=document.querySelector('#video-modal .aspect-video');
-        box.innerHTML=cleanUrl(toEmbedUrl(url))?`<iframe class="w-full h-full" src="${safeUrl(toEmbedUrl(url))}" title="${safe(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:`<div class="p-8 text-center text-slate-300">${safe(desc)}<p class="mt-3 text-xs text-slate-400">لم تتم إضافة رابط تشغيل للفيديو.</p></div>`;
+        box.innerHTML=cleanUrl(toEmbedUrl(url))?`<iframe class="w-full h-full" src="${safeUrl(toEmbedUrl(url))}" title="${safe(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="p-8 text-center text-slate-300">${safe(desc)}<p class="mt-3 text-xs text-slate-400">لم تتم إضافة رابط تشغيل للفيديو.</p></div>`;
         openModal('video-modal');
       }
 
-      function toEmbedUrl(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return 'https://www.youtube.com/embed/'+u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return 'https://www.youtube.com/embed/'+(u.searchParams.get('v')||u.pathname.split('/').pop());}catch(e){}return url;}
+      function toEmbedUrl(url){
+        url=String(url||'').trim();if(!url)return '';
+        try{
+          const u=new URL(url),h=u.hostname.replace(/^www\.|^m\./,'');
+          if(h==='youtu.be')return 'https://www.youtube.com/embed/'+u.pathname.split('/')[1];
+          if(h==='youtube.com'||h==='youtube-nocookie.com'){
+            const p=u.pathname.split('/').filter(Boolean);
+            if(p[0]==='embed')return url;
+            if(['shorts','live','v'].includes(p[0]))return 'https://www.youtube.com/embed/'+p[1];
+            const id=u.searchParams.get('v');if(id)return 'https://www.youtube.com/embed/'+id;
+          }
+          if(h==='drive.google.com'){
+            const m=u.pathname.match(/\/file\/d\/([^/]+)/)||[];const id=m[1]||u.searchParams.get('id');
+            if(id)return 'https://drive.google.com/file/d/'+id+'/preview';
+          }
+          if(h==='vimeo.com'){const id=u.pathname.split('/').filter(Boolean)[0];if(/^\d+$/.test(id))return 'https://player.vimeo.com/video/'+id;}
+        }catch(e){}
+        return url;
+      }
+      function videoThumb(v){
+        if(cleanUrl(v.thumbnail_url))return v.thumbnail_url;
+        const e=toEmbedUrl(v.video_url),m=e.match(/youtube\.com\/embed\/([\w-]{11})/);
+        return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';
+      }
 
       function loadQuestion(){
         const rows=activeRows(DB.QuizQuestions),q=rows[currentQuestionIndex];
