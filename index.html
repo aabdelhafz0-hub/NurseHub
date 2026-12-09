@@ -256,9 +256,94 @@
         html.nh-intro #intro { display: flex; }
         html.nh-intro body { overflow: hidden; }
         #intro-skip { position: absolute; top: 16px; left: 16px; padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); color: #cbd5e1; font-weight: 700; font-size: .85rem; background: transparent; cursor: pointer; }
+    
+        /* ===== Organ Journey: القلب يتحول ===== */
+        #organ-journey{position:relative;height:520vh;background:#050f14;color:#fff}
+        #organ-journey .oj-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 36% 48%,#0b2a33,#050f14 70%);border-block:1px solid rgba(95,243,224,.28)}
+        #organ-journey.oj-static{height:auto}
+        #oj-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+        .oj-panel{position:absolute;z-index:3;inset-inline-start:6%;top:50%;transform:translateY(-50%);width:min(440px,40vw);--oc:#5ff3e0;transition:opacity .15s linear}
+        .oj-sys{display:inline-block;font-weight:800;font-size:.8rem;padding:.3rem .85rem;border-radius:999px;color:var(--oc);border:1px solid color-mix(in srgb,var(--oc) 45%,transparent);background:color-mix(in srgb,var(--oc) 10%,transparent)}
+        .oj-name{font:800 clamp(2.8rem,7vw,5rem)/1.05 'Readex Pro','Cairo',sans-serif;color:var(--oc);text-shadow:0 0 34px color-mix(in srgb,var(--oc) 55%,transparent);margin:.7rem 0 .1rem}
+        .oj-en{direction:ltr;text-align:start;font:700 .95rem 'Readex Pro',sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#9fb8bd}
+        .oj-fact{margin:1.1rem 0 1.2rem;color:#cfe0e3;font-size:1.02rem;line-height:1.9}
+        .oj-subj{display:flex;flex-direction:column;gap:.15rem;padding:.9rem 1rem;border-radius:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(95,243,224,.2)}
+        .oj-subj small{color:#9fb8bd;font-weight:700;font-size:.72rem}
+        .oj-subj b{font-size:1.05rem;font-weight:800}
+        .oj-subj em{font-style:normal;font-size:.8rem;color:var(--oc);font-weight:700}
+        .oj-btn{margin-top:1rem;display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.5rem;border-radius:1rem;font-weight:800;color:#041014;background:var(--oc);box-shadow:0 10px 30px -8px color-mix(in srgb,var(--oc) 70%,transparent);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+        .oj-btn:hover{transform:translateY(-3px) scale(1.03)}.oj-btn:active{transform:scale(.95)}
+        .oj-tabs{position:absolute;z-index:4;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:.5rem;padding:0 12px}
+        .oj-tab{padding:.45rem 1rem;border-radius:999px;font-weight:800;font-size:.85rem;color:#9fb8bd;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:all .3s}
+        .oj-tab[aria-current="true"]{color:#041014;background:#5ff3e0;border-color:#5ff3e0;box-shadow:0 0 18px rgba(95,243,224,.5)}
+        .oj-hint{position:absolute;z-index:3;top:18px;left:0;right:0;text-align:center;font-weight:800;font-size:.85rem;color:#9fb8bd;pointer-events:none;transition:opacity .5s}
+        .oj-hint i{display:block;margin-top:.2rem;animation:ojBob 1.3s ease-in-out infinite}
+        .oj-step{position:absolute;z-index:3;top:16px;left:20px;direction:ltr;unicode-bidi:isolate;font:700 .9rem 'Readex Pro',sans-serif;color:#5ff3e0;pointer-events:none}
+        @keyframes ojBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+        @media (max-width:899px){
+          .oj-panel{inset-inline:0;top:auto;bottom:0;transform:none;width:auto;padding:70px 20px 68px;background:linear-gradient(to top,#050f14 62%,rgba(5,15,20,0))}
+          .oj-name{font-size:2.6rem;margin:.4rem 0 0}.oj-fact{font-size:.92rem;line-height:1.75;margin:.7rem 0}
+          .oj-btn{margin-top:.6rem;padding:.65rem 1.2rem}
+          .oj-hint{top:46px}
+        }
+    
+        /* ===== Code Blue ===== */
+        .cb{background:#03090c;color:#fff;padding:72px 16px;border-block:1px solid rgba(255,93,93,.3)}
+        .cb-wrap{max-width:1100px;margin:0 auto}
+        .cb-head{text-align:center;margin-bottom:28px}
+        .cb-badge{display:inline-block;font:800 .85rem 'Readex Pro',sans-serif;letter-spacing:.15em;color:#ff5d5d;padding:.35rem 1rem;border-radius:999px;border:1px solid rgba(255,93,93,.5);background:rgba(255,93,93,.1);animation:cbBlink 1.2s steps(2) infinite}
+        .cb-head h2{font-weight:900;font-size:clamp(1.8rem,5vw,3rem);margin:.8rem 0 .4rem}
+        .cb-head p{color:#9fb8bd;font-weight:600}
+        .cb-monitor{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;padding:18px;border-radius:24px;background:#071217;border:1px solid rgba(93,255,122,.25);box-shadow:0 0 60px -20px rgba(93,255,122,.3);transition:box-shadow .3s,border-color .3s}
+        .cb-monitor.hit-bad{animation:cbShake .45s;border-color:#ff5d5d;box-shadow:0 0 70px -10px rgba(255,93,93,.6)}
+        .cb-monitor.hit-good{border-color:#5dff7a;box-shadow:0 0 70px -10px rgba(93,255,122,.7)}
+        .cb-ecgbox{position:relative;height:210px;border-radius:16px;background:#020708;border:1px solid rgba(93,255,122,.2);overflow:hidden}
+        #cb-ecg{width:100%;height:100%;display:block}
+        .cb-alarm{position:absolute;top:10px;right:12px;font:800 .75rem 'Readex Pro',sans-serif;color:#ff5d5d;letter-spacing:.2em;opacity:0}
+        .cb-alarm.on{animation:cbBlink .6s steps(2) infinite;opacity:1}
+        #cb-snd{position:absolute;bottom:8px;left:10px;font-size:1rem;background:none;border:0;cursor:pointer;opacity:.8}
+        .cb-vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+        .cb-v{direction:ltr;padding:10px 12px;border-radius:14px;background:#020708;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+        .cb-v small{display:block;color:var(--c);font:800 .7rem 'Readex Pro',sans-serif;letter-spacing:.12em}
+        .cb-v b{display:block;font:800 clamp(1.4rem,3.4vw,2.2rem)/1.1 'Readex Pro',sans-serif;color:var(--c);text-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+        .cb-v i{font-style:normal;color:#6f8a90;font-size:.65rem}
+        .cb-v.bad b{color:#ff5d5d;animation:cbBlink .8s steps(2) infinite}
+        .cb-right{display:flex;flex-direction:column;justify-content:center;min-height:300px}
+        .cb-big{font:900 2.4rem 'Cairo',sans-serif;margin-bottom:.4rem}
+        .cb-right p{color:#b9ccd0;line-height:1.8;font-weight:600}
+        .cb-brief{font-size:.82rem;color:#9fb8bd;padding:.6rem .8rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);line-height:1.7;margin-bottom:.8rem}
+        .cb-brief b{color:#ff9b9b}
+        .cb-q{font-weight:800;font-size:1.15rem;line-height:1.7;margin-bottom:.8rem}
+        .cb-timer{height:8px;border-radius:4px;background:#12303a;overflow:hidden;margin-bottom:.9rem;position:relative}
+        .cb-timer i{display:block;height:100%;width:100%;background:linear-gradient(to left,#ff5d5d,#ffb347)}
+        .cb-sec{direction:ltr;text-align:start;font:800 .85rem 'Readex Pro',sans-serif;color:#ffb347;margin-bottom:.3rem}
+        .cb-opt{display:block;width:100%;text-align:start;padding:.8rem 1rem;margin-bottom:.55rem;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.6;color:#e6f2f4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
+        .cb-opt:hover{transform:translateX(-4px);border-color:#5ff3e0;background:rgba(95,243,224,.08)}
+        .cb-btn{display:inline-block;margin-top:1rem;padding:.85rem 1.8rem;border-radius:14px;font-weight:900;color:#041014;background:#5dff7a;cursor:pointer;box-shadow:0 10px 30px -8px rgba(93,255,122,.6)}
+        .cb-fb{padding:1rem 1.1rem;border-radius:16px;font-weight:700;line-height:1.8}
+        .cb-fb.ok{background:rgba(93,255,122,.1);border:1px solid rgba(93,255,122,.5)}
+        .cb-fb.no{background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.5)}
+        .cb-fb h4{font-weight:900;font-size:1.2rem;margin-bottom:.3rem}
+        .cb-miss{font-size:.85rem;color:#cfe0e3;line-height:1.8;margin-top:.6rem;padding-inline-start:1rem}
+        @keyframes cbBlink{50%{opacity:.25}}
+        @keyframes cbShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+        @media (max-width:860px){.cb-monitor{grid-template-columns:1fr}.cb-vitals{grid-template-columns:repeat(2,1fr)}.cb-right{min-height:0}}
+    
+        /* ===== Code Blue: ظهور أوضح ===== */
+        .cb-nav{display:inline-flex;align-items:center;gap:.45rem;font-weight:900;color:#fff;padding:.35rem .9rem;border-radius:999px;background:linear-gradient(to left,#e11d48,#ff5d5d);box-shadow:0 6px 18px -6px rgba(255,93,93,.7);white-space:nowrap}
+        .cb-nav i{width:8px;height:8px;border-radius:50%;background:#fff;animation:cbBlink 1s steps(2) infinite}
+        .cb-nav-m{display:flex;padding:.8rem 1rem;border-radius:.9rem;margin-bottom:.4rem}
+        .cb-hero-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.3rem;border-radius:1rem;font-weight:900;font-size:.95rem;color:#fff;background:linear-gradient(to left,#be123c,#ff5d5d);box-shadow:0 0 0 0 rgba(255,93,93,.6);animation:cbRing 2s infinite;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+        .cb-hero-btn:hover{transform:translateY(-3px) scale(1.03)}
+        .cb-hero-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:none;animation:cbBlink 1s steps(2) infinite}
+        .cb-fab{position:fixed;z-index:40;left:16px;bottom:72px;display:flex;align-items:center;gap:.5rem;padding:.65rem .6rem .65rem 1rem;border-radius:999px;font-weight:900;font-size:.9rem;color:#fff;background:linear-gradient(to left,#be123c,#ff5d5d);box-shadow:0 10px 30px -8px rgba(255,93,93,.8);animation:cbRing 2s infinite;transition:opacity .35s,transform .35s}
+        .cb-fab.off{opacity:0;pointer-events:none;transform:translateY(20px)}
+        .cb-fab button{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.25);font-size:1rem;line-height:1;cursor:pointer;color:#fff}
+        @keyframes cbRing{0%{box-shadow:0 0 0 0 rgba(255,93,93,.55)}70%{box-shadow:0 0 0 14px rgba(255,93,93,0)}100%{box-shadow:0 0 0 0 rgba(255,93,93,0)}}
+        #codeblue{scroll-margin-top:70px}
     </style>
 <script>
-    try { if (!sessionStorage.getItem('nh_intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nh-intro'); } catch (e) {}
+    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nh-intro'); } catch (e) {}
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg-900 dark:text-slate-100 antialiased selection:bg-medical-500 selection:text-white">
@@ -307,6 +392,7 @@
     <div id="scroll-progress" class="fixed top-0 right-0 h-1 bg-gradient-to-l from-medical-500 via-teal-400 to-sky-500 z-50 transition-all duration-150" style="width: 0%;"></div>
 
     <!-- Toast Notification Container -->
+    <a id="cb-fab" href="#codeblue" class="cb-fab" aria-label="الانتقال إلى لعبة Code Blue"><span class="cb-hero-dot"></span>🚨 Code Blue<button type="button" id="cb-fab-x" aria-label="إخفاء" title="إخفاء">×</button></a>
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
     <div id="data-updated" class="fixed bottom-2 right-3 z-30 text-[10px] text-slate-400 dark:text-slate-500 bg-white/85 dark:bg-slate-800/85 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200/50 dark:border-slate-700/50"></div>
 
@@ -351,6 +437,7 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center gap-6 font-bold text-sm text-slate-600 dark:text-slate-300">
+                    <a href="#codeblue" class="cb-nav"><i></i>Code Blue</a>
                     <a href="#years-section" class="nav-link hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الفرق الدراسية</a>
                     <a href="#books-section" class="nav-link nav-books hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الكتب والمراجع</a>
                     <a href="#summaries-section" class="nav-link nav-summaries hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الملخصات الذكية</a>
@@ -392,6 +479,7 @@
 
         <!-- Mobile Dropdown Navigation -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-darkbg-800/95 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 px-4 pt-3 pb-6 space-y-2 shadow-2xl transition-all">
+            <a href="#codeblue" class="mobile-link cb-nav cb-nav-m"><i></i>Code Blue — مريض بيتدهور قدامك</a>
             <a href="#years-section" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-700/60 hover:text-medical-700 dark:hover:text-medical-400 transition-colors">
                 <i class="fa-solid fa-graduation-cap ml-2 text-medical-600 dark:text-medical-400 w-5"></i> الفرق الدراسية
             </a>
@@ -463,6 +551,8 @@
                         </a>
                     </div>
 
+                    <div class="flex justify-center lg:justify-start"><a href="#codeblue" class="cb-hero-btn"><span class="cb-hero-dot"></span>🚨 جرّب Code Blue — مريض بيتدهور ومعاك 10 ثواني</a></div>
+
                     <!-- Quick Stats -->
                     <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
                         <div class="p-2 rounded-2xl hover:bg-white/60 dark:hover:bg-slate-800/40 transition-colors">
@@ -485,6 +575,8 @@
                     <div id="heart-stage" class="relative rounded-3xl overflow-hidden shadow-2xl" style="background:radial-gradient(circle at 50% 42%,#0b2a33,#050f14 72%);border:1px solid rgba(95,243,224,.3);height:min(80vw,470px)">
                         <canvas id="heart-cv" class="absolute inset-0 w-full h-full" style="touch-action:pan-y;cursor:crosshair" aria-label="قلب تفاعلي يتكون من جسيمات"></canvas>
                         <div dir="ltr" class="absolute top-4 left-5 pointer-events-none"><div id="heart-bpm" style="font:800 2.4rem/1 'Readex Pro',sans-serif;color:#5ff3e0;text-shadow:0 0 16px rgba(95,243,224,.6)">72</div><div class="text-xs font-bold text-slate-400">BPM</div></div>
+                        <button id="tap-bpm" type="button" style="position:absolute;z-index:5;top:14px;right:16px;padding:.5rem .95rem;border-radius:999px;font:800 .8rem Cairo,sans-serif;color:#5ff3e0;border:1px solid rgba(95,243,224,.45);background:rgba(95,243,224,.08);cursor:pointer">👆 اضغط نبضك</button>
+                        <div id="tap-note" style="position:absolute;z-index:4;top:92px;left:20px;max-width:55%;font:700 .72rem Cairo,sans-serif;color:#9fb8bd;pointer-events:none"></div>
                         <div class="absolute bottom-3 inset-x-0 text-center text-xs sm:text-sm font-bold text-slate-300 pointer-events-none">المس القلب.. واضغط عليه لصدمة كهربائية ⚡</div>
                     </div>
                 </div>
@@ -493,6 +585,52 @@
     </section>
 
     <section id="vitals" class="vitals" aria-label="مؤشرات المنصة"><div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4"><div class="vital" style="--c:#5ff3e0"><div class="vital-label"><i></i>الملخصات</div><div class="vital-num" id="vit-summaries">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.2s"/></svg></div><div class="vital" style="--c:#7dd87f"><div class="vital-label"><i></i>الكتب</div><div class="vital-num" id="vit-books">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.8s"/></svg></div><div class="vital" style="--c:#ffb347"><div class="vital-label"><i></i>الفيديوهات</div><div class="vital-num" id="vit-videos">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.5s"/></svg></div><div class="vital" style="--c:#ff7a7a"><div class="vital-label"><i></i>أسئلة الطلاب</div><div class="vital-num" id="vit-questions">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:4.1s"/></svg></div></div></section>
+
+    <!-- Code Blue: مريض بيتدهور قدامك -->
+    <section id="codeblue" class="cb" aria-label="Code Blue: لعبة قرارات طوارئ">
+        <div class="cb-wrap">
+            <div class="cb-head">
+                <span class="cb-badge">🚨 CODE BLUE</span>
+                <h2>مريض بيتدهور قدامك.. معاك 10 ثواني</h2>
+                <p>اختار الإجراء الصح قبل ما الوقت يخلص. كل قرار بيغيّر العلامات الحيوية على المونيتور.</p>
+            </div>
+            <div id="cb-monitor" class="cb-monitor">
+                <div class="cb-left">
+                    <div class="cb-ecgbox"><canvas id="cb-ecg" aria-hidden="true"></canvas><div id="cb-alarm" class="cb-alarm">ALARM</div><button id="cb-snd" type="button" aria-label="تشغيل أو كتم الصوت">🔊</button></div>
+                    <div class="cb-vitals">
+                        <div id="cb-vhr" class="cb-v" style="--c:#5dff7a"><small>HR</small><b id="cb-hr">--</b><i>bpm</i></div>
+                        <div id="cb-vbp" class="cb-v" style="--c:#ffd24a"><small>BP</small><b id="cb-bp">--</b><i>mmHg</i></div>
+                        <div id="cb-vspo2" class="cb-v" style="--c:#5ff3e0"><small>SpO₂</small><b id="cb-spo2">--</b><i>%</i></div>
+                        <div id="cb-vrr" class="cb-v" style="--c:#ff9bd0"><small>RR</small><b id="cb-rr">--</b><i>/min</i></div>
+                    </div>
+                </div>
+                <div id="cb-panel" class="cb-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organ Journey: القلب يتحول مع التمرير -->
+    <section id="organ-journey" aria-label="رحلة الأعضاء: القلب يتحول إلى رئة ثم مخ ثم كلية">
+        <div class="oj-pin">
+            <canvas id="oj-cv" aria-hidden="true"></canvas>
+            <div id="oj-step" class="oj-step" dir="ltr">1 / 4</div>
+            <div id="oj-hint" class="oj-hint">اسحب لتحت.. وشوف القلب بيتحول <i class="fa-solid fa-chevron-down"></i></div>
+            <div id="oj-panel" class="oj-panel" aria-live="polite">
+                <span id="oj-sys" class="oj-sys"></span>
+                <h2 id="oj-name" class="oj-name"></h2>
+                <div id="oj-en" class="oj-en"></div>
+                <p id="oj-fact" class="oj-fact"></p>
+                <div class="oj-subj"><small>المادة المرتبطة</small><b id="oj-subj"></b><em id="oj-count"></em></div>
+                <button id="oj-btn" class="oj-btn" type="button"><span>تصفّح الملخصات</span><i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+            <div class="oj-tabs" role="tablist" aria-label="اختر العضو">
+                <button class="oj-tab" type="button" data-i="0">القلب</button>
+                <button class="oj-tab" type="button" data-i="1">الرئتين</button>
+                <button class="oj-tab" type="button" data-i="2">المخ</button>
+                <button class="oj-tab" type="button" data-i="3">الكلى</button>
+            </div>
+        </div>
+    </section>
 
     <!-- Section 1: Academic Years & Subjects Explorer -->
     <section id="years-section" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -603,6 +741,8 @@
             </div>
         </div>
     </section>
+
+
 
     <!-- Section 5: Interactive Quiz / Self-Test -->
     <section id="quiz-section" class="py-16 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -1286,7 +1426,7 @@
   const cv=document.getElementById('heart-cv');if(!cv)return;
   const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,out=document.getElementById('heart-bpm');
-  let W=0,H=0,dpr=1,P=[],shocks=[],ecg=[],bpm=72,target=72,phase=0,flash=0,visible=true,last=performance.now(),acc=0;
+  let base=72,W=0,H=0,dpr=1,P=[],shocks=[],ecg=[],bpm=72,target=72,phase=0,flash=0,visible=true,last=performance.now(),acc=0;
   const mouse={x:-999,y:-999};
   const beatAt=ph=>Math.exp(-((ph-.06)**2)/.0016)+.6*Math.exp(-((ph-.27)**2)/.0025);
   function resize(){
@@ -1308,7 +1448,7 @@
     requestAnimationFrame(frame);
     if(!visible&&!reduce)return;
     const dt=Math.min(.05,(now-last)/1000),f=dt*60;last=now;
-    target+=(72-target)*dt*.5;bpm+=(target-bpm)*dt*1.2;
+    target+=(base-target)*dt*.5;bpm+=(target-bpm)*dt*1.2;
     phase+=dt*bpm/60;if(phase>=1)phase-=1;
     const b=beatAt(phase),sc=1+.09*b,unit=Math.min(W,H)*.3,cx=W/2,cy=H*.43;
     acc+=dt;if(acc>.15){acc=0;if(out)out.textContent=Math.round(bpm);}
@@ -1346,8 +1486,453 @@
   addEventListener('resize',resize);resize();
   if(reduce){P.forEach(p=>{p.x=cx0(p,'x');p.y=cx0(p,'y');});}
   function cx0(p,a){const unit=Math.min(W,H)*.3;return a==='x'?W/2+p.hx*unit:H*.43+(p.hy+.1)*unit;}
+  window.nhSetBpm=b=>{base=b;target=bpm=b;};
   window.nhScatter=()=>P.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H;p.vx=p.vy=0;});
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* Organ Journey: جسيمات القلب تتحول لرئة ثم مخ ثم كلية مع التمرير */
+(function(){
+  const sec=document.getElementById('organ-journey');if(!sec)return;
+  const cv=document.getElementById('oj-cv'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=id=>document.getElementById(id);
+  const panel=$('oj-panel'),hint=$('oj-hint'),btn=$('oj-btn'),tabs=[...sec.querySelectorAll('.oj-tab')];
+  const TAU=Math.PI*2,rnd=Math.random,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=t=>t*t*(3-2*t);
+
+  const O=[
+    {ar:'القلب',en:'Heart',sys:'الجهاز الدوري',c:[355,350,172],kw:['قلب','cardi','heart','أوعية','دوري'],fb:'باطنة وجراحة — القلب والأوعية الدموية',fact:'بيضخ حوالي 5 لتر دم في الدقيقة وقت الراحة، ومعدل النبض الطبيعي للبالغ بين 60 و100 نبضة في الدقيقة.'},
+    {ar:'الرئتين',en:'Lungs',sys:'الجهاز التنفسي',c:[190,200,330],kw:['رئ','صدر','تنفس','respir','pulmon','chest'],fb:'باطنة وجراحة — الجهاز التنفسي',fact:'تبادل الغازات بيحصل في الحويصلات الهوائية، ومعدل التنفس الطبيعي للبالغ بين 12 و20 نفس في الدقيقة.'},
+    {ar:'المخ',en:'Brain',sys:'الجهاز العصبي',c:[280,300,45],kw:['مخ','عصب','نفس','neuro','psych','brain'],fb:'تمريض الأعصاب والصحة النفسية',fact:'وزنه حوالي 2% من وزن الجسم، لكنه بيستهلك قرابة 20% من الأكسجين والطاقة.'},
+    {ar:'الكلى',en:'Kidneys',sys:'الجهاز البولي',c:[18,30,150],kw:['كلى','كلية','بول','renal','urin','nephro','kidney'],fb:'باطنة وجراحة — الجهاز البولي',fact:'بتصفّي الدم باستمرار بمعدل ترشيح حوالي 125 مل في الدقيقة، وبتنظّم السوائل والأملاح وضغط الدم.'}
+  ];
+
+  /* ---------- أشكال الأعضاء (نقاط في فضاء ثابت) ---------- */
+  const edge=()=>rnd()<.38?.9+rnd()*.1:Math.sqrt(rnd());
+  function heart(){for(;;){const x=rnd()*3-1.5,y=rnd()*3-1.5;if(Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0)return[x,-y+.1];}}
+  function lungs(){
+    const r=rnd();
+    if(r<.17){
+      if(r<.07)return[(rnd()-.5)*.1,-1.2+rnd()*.85];
+      const s=rnd()<.5?-1:1,u=rnd();return[s*u*.52+(rnd()-.5)*.06,-.35+u*.42+(rnd()-.5)*.06];
+    }
+    for(;;){
+      const s=rnd()<.5?-1:1,a=rnd()*TAU,rho=edge();
+      let lx=Math.cos(a)*rho*.46,ly=Math.sin(a)*rho*.85;
+      lx*=.72+.28*(ly+.85)/1.7;
+      const c=Math.cos(s*.1),sn=Math.sin(s*.1);
+      const x=s*.66+lx*c-ly*sn,y=.12+lx*sn+ly*c;
+      if(s===1&&Math.hypot(x-.24,y-.22)<.3)continue;
+      return[x,y];
+    }
+  }
+  function brain(){
+    const r=rnd();
+    if(r<.12){const a=rnd()*TAU,rho=edge();return[.62+Math.cos(a)*rho*.46,.62+Math.sin(a)*rho*.26];}
+    if(r<.19){const u=rnd();return[.08+u*.12+(rnd()-.5)*.17,.45+u*.65];}
+    for(;;){
+      const a=rnd()*TAU,rho=edge(),wob=1+.045*Math.sin(a*13)+.03*Math.sin(a*7+1);
+      const x=Math.cos(a)*rho*1.25*wob,y=-.12+Math.sin(a)*rho*.85*wob;
+      if(y>.5)continue;
+      if(rho<.9){const g=.5+.5*Math.sin(x*10+Math.sin(y*6)*2.4);if(rnd()>.5+.5*g)continue;}
+      return[x,y];
+    }
+  }
+  function kidneys(){
+    const r=rnd();
+    if(r<.06)return[(rnd()-.5)*.1,-1.2+rnd()*2.3];
+    if(r<.11){const s=rnd()<.5?-1:1,u=rnd();return[s*(.07+u*.2),-.18+u*.12];}
+    if(r<.22){const s=rnd()<.5?-1:1,u=rnd();return[s*(.24-u*.16)+(rnd()-.5)*.04,.2+u*.95];}
+    for(;;){
+      const s=rnd()<.5?-1:1,a=rnd()*TAU,rho=edge();
+      const lx=Math.cos(a)*rho*.36,ly=Math.sin(a)*rho*.58,c=Math.cos(-s*.3),sn=Math.sin(-s*.3);
+      const x=s*.6+lx*c-ly*sn,y=-.1+lx*sn+ly*c;
+      if(Math.hypot(x-s*.31,y+.02)<.24)continue;
+      return[x,y];
+    }
+  }
+  const G=[heart,lungs,brain,kidneys];
+
+  /* ---------- نبض / تنفس لكل عضو ---------- */
+  const beatAt=ph=>Math.exp(-((ph-.06)**2)/.0016)+.6*Math.exp(-((ph-.27)**2)/.0025);
+  let time=0,phase=0,bpm=72;
+  function pulse(k){
+    if(k===0){const b=beatAt(phase),s=1+.09*b;return[s,s,b];}
+    if(k===1){const s=Math.sin(time*1.7);return[1+.05*s,1+.035*s,.5+.5*s];}
+    if(k===2){const s=Math.sin(time*2.4);return[1+.012*s,1+.012*s,.5+.5*s];}
+    const s=Math.sin(time*2);return[1+.018*s,1+.018*s,.5+.5*s];
+  }
+
+  /* ---------- الحالة ---------- */
+  let W=0,H=0,dpr=1,P=[],shocks=[],cx=0,cy=0,unit=100,visible=false,last=performance.now();
+  let goal=0,cur=0,stage=-1,manual=reduce,lastOp='',lastBl='';
+  const mouse={x:-999,y:-999};
+
+  function resize(){
+    const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const wide=W>=900,aw=wide?W*.58:W*.94,ah=wide?H*.78:H*.5;
+    unit=Math.min(aw/2.7,ah/2.5);cx=wide?W*.34:W/2;cy=wide?H*.5:H*.34;
+    if(!P.length){
+      const N=W<600?1300:2200;
+      for(let i=0;i<N;i++){
+        const q=rnd();
+        P.push({T:G.map(g=>g()),k:rnd(),s:rnd()*1.5+.8,b:q<.7?0:q<.9?1:2,x:rnd()*W,y:rnd()*H,vx:0,vy:0});
+      }
+    }
+    onScroll();
+  }
+
+  function lookup(o){
+    try{
+      const rows=activeRows(DB.Summaries||[]),hay=r=>[r.title,r.tag,r.category,r.subject_name].map(v=>String(v??'').toLowerCase()).join(' ');
+      let kw='',n=0;
+      for(const k of o.kw){const c=rows.filter(r=>hay(r).includes(k.toLowerCase())).length;if(c>n){n=c;kw=k;}}
+      const sub=activeRows(DB.AcademicSubjects||[]).find(s=>o.kw.some(k=>String(s.subject_name||'').toLowerCase().includes(k.toLowerCase())));
+      return{subject:sub?sub.subject_name:o.fb,n,kw};
+    }catch(e){return{subject:o.fb,n:0,kw:''};}
+  }
+  function updatePanel(){
+    if(stage<0)return;
+    const o=O[stage],L=lookup(o);
+    panel.style.setProperty('--oc',`hsl(${o.c[0]},90%,66%)`);
+    $('oj-sys').textContent=o.sys;$('oj-name').textContent=o.ar;$('oj-en').textContent=o.en;$('oj-fact').textContent=o.fact;
+    $('oj-subj').textContent=L.subject;
+    $('oj-count').textContent=L.n?L.n+' ملخص مرتبط بالعضو':'الملخصات هتتضاف قريبًا';
+    btn.dataset.kw=L.kw;btn.querySelector('span').textContent=L.n?'افتح ملخصات '+o.ar:'تصفّح كل الملخصات';
+    tabs.forEach((t,k)=>t.setAttribute('aria-current',k===stage?'true':'false'));
+    $('oj-step').textContent=(stage+1)+' / 4';
+  }
+
+  /* ---------- حلقة الرسم ---------- */
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible)return;
+    const dt=Math.min(.05,(now-last)/1000),f=dt*60;last=now;time+=dt;
+    bpm+=(72-bpm)*dt*1.2;phase+=dt*bpm/60;if(phase>=1)phase-=1;
+    cur+=(goal-cur)*Math.min(1,dt*(reduce?60:7));
+    const i=Math.min(2,Math.floor(cur+1e-6)),fr=cur-i,m=ss(clamp((fr-.25)/.5));
+    const near=Math.round(cur);if(near!==stage){stage=near;updatePanel();}
+    const op=(1-clamp(Math.sin(Math.PI*m)*1.6)).toFixed(2),bl=(Math.sin(Math.PI*m)*6).toFixed(1);
+    if(op!==lastOp){lastOp=op;panel.style.opacity=op;panel.style.pointerEvents=op<.4?'none':'';}
+    if(bl!==lastBl){lastBl=bl;panel.style.filter=bl>0?`blur(${bl}px)`:'';}
+    hint.style.opacity=cur<.12?1:0;
+
+    const pa=pulse(i),pb=pulse(i+1),sa=pa[0],sb=pb[0],ya=pa[1],yb=pb[1],pw=lerp(pa[2],pb[2],m);
+    const hA=O[i].c[0],hB=O[i+1].c[0];
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,unit*1.7);
+    const gh=lerp(hA,hB,m);
+    g.addColorStop(0,`hsla(${gh},90%,60%,${.08+.18*pw})`);g.addColorStop(1,`hsla(${gh},90%,60%,0)`);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+    shocks.forEach(s=>s.r+=dt*560);shocks=shocks.filter(s=>s.r<Math.max(W,H));
+    const wb=(i===2?1-m:0)+(i===1?m:0),swirl=reduce?0:1;
+    ctx.globalCompositeOperation='lighter';
+    for(const p of P){
+      const A=p.T[i],B=p.T[i+1],mk=ss(clamp(m*1.7-p.k*.7)),sw=Math.sin(mk*Math.PI)*.55*swirl;
+      const tx=cx+lerp(A[0]*sa,B[0]*sb,mk)*unit+Math.cos(p.k*TAU*3+time*2)*sw*unit*.6;
+      const ty=cy+lerp(A[1]*ya,B[1]*yb,mk)*unit+Math.sin(p.k*TAU*5+time*2.3)*sw*unit*.6;
+      p.vx+=(tx-p.x)*.06*f;p.vy+=(ty-p.y)*.06*f;
+      const mx=p.x-mouse.x,my=p.y-mouse.y,md=Math.hypot(mx,my);
+      if(md<90){const k=(1-md/90)*6*f/(md||1);p.vx+=mx*k;p.vy+=my*k;}
+      for(const s of shocks){
+        const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy),e=Math.abs(d-s.r);
+        if(e<45){const k=(1-e/45)*9*f/(d||1);p.vx+=dx*k;p.vy+=dy*k;}
+      }
+      const dmp=Math.pow(.86,f);p.vx*=dmp;p.vy*=dmp;p.x+=p.vx*f;p.y+=p.vy*f;
+      const sp=Math.min(1,Math.hypot(p.vx,p.vy)/6),h=lerp(O[i].c[p.b],O[i+1].c[p.b],mk);
+      const flash=wb>0&&Math.sin((p.x*.9+p.y*.6)*.025-time*3)>.92?wb*28:0;
+      ctx.fillStyle=`hsla(${h},95%,${58+sp*25+flash}%,${.55+.4*sp+.15*pw})`;
+      ctx.fillRect(p.x,p.y,p.s,p.s);
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+
+  /* ---------- التمرير والتحكم ---------- */
+  function onScroll(){
+    if(manual)return;
+    const range=sec.offsetHeight-innerHeight;if(range<=0)return;
+    goal=clamp(-sec.getBoundingClientRect().top/range)*3;
+  }
+  function go(idx){
+    if(manual){goal=idx;return;}
+    const range=sec.offsetHeight-innerHeight,top=sec.getBoundingClientRect().top+scrollY;
+    scrollTo({top:top+range*idx/3,behavior:'smooth'});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>go(+t.dataset.i)));
+  btn.addEventListener('click',()=>{
+    try{
+      const si=document.getElementById('summary-search');if(si)si.value=btn.dataset.kw||'';
+      renderSummaries('all');
+      document.getElementById('summaries-section')?.scrollIntoView({behavior:'smooth'});
+    }catch(e){}
+  });
+  function pos(e){const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;}
+  cv.addEventListener('pointermove',pos);
+  cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
+  cv.addEventListener('pointerdown',e=>{pos(e);shocks.push({x:mouse.x,y:mouse.y,r:0});if(stage===0)bpm=150;if(navigator.vibrate)navigator.vibrate(30);});
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(sec);
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',resize);
+
+  /* تحديث الربط بالشيت أول ما البيانات توصل */
+  if(typeof window.renderAll==='function'){const _r=window.renderAll;window.renderAll=function(){const out=_r.apply(this,arguments);try{updatePanel();}catch(e){}return out;};}
+
+  if(reduce){sec.classList.add('oj-static');sec.style.height='auto';}
+  resize();
+  if(reduce){cur=goal=0;}
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* اضغط نبضك: القلب في الهيرو ينبض بإيقاعك */
+(function(){
+  const b=document.getElementById('tap-bpm'),note=document.getElementById('tap-note');if(!b||!note)return;
+  let taps=[];
+  b.addEventListener('click',e=>{
+    e.stopPropagation();const n=performance.now();
+    if(taps.length&&n-taps[taps.length-1]>2500)taps=[];
+    taps.push(n);
+    if(taps.length<3){note.textContent='كمّل اضغط على إيقاع نبضك… ('+taps.length+')';return;}
+    const t=taps.slice(-8),iv=(t[t.length-1]-t[0])/(t.length-1),bpm=Math.round(Math.min(200,Math.max(30,60000/iv)));
+    if(window.nhSetBpm)window.nhSetBpm(bpm);
+    note.textContent=bpm+' BPM — '+(bpm<60?'بطء (Bradycardia)':bpm<=100?'طبيعي (Normal sinus)':'تسارع (Tachycardia)');
+    if(navigator.vibrate)navigator.vibrate(15);
+  });
+})();
+
+/* Code Blue */
+(function(){
+  const root=document.getElementById('codeblue');if(!root)return;
+  const cv=document.getElementById('cb-ecg'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const $=id=>document.getElementById(id),panel=$('cb-panel'),mon=$('cb-monitor');
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  /* [نص الاختيار، صح؟، التفسير] */
+  const CASES=[
+  {name:'حساسية مفرطة (Anaphylaxis)',brief:'مريض 34 سنة، بعد بداية مضاد حيوي وريدي بدقايق: صفير في الصدر، تورّم في الوجه، طفح جلدي، ومش قادر يتنفس كويس.',
+   crit:{hr:132,sbp:78,dbp:44,spo2:84,rr:34},ok:{hr:88,sbp:116,dbp:74,spo2:98,rr:18},h0:34,steps:[
+   {q:'الأعراض بدأت أثناء تشغيل المضاد الحيوي. أول حاجة تعملها؟',o:[
+     ['وقّف المحلول فورًا وانده الفريق',1,'وقف المادة المشتبه فيها واستدعاء المساعدة هو أول خطوة.'],
+     ['كمّل المضاد الحيوي بس بسرعة أبطأ',0,'لازم يتوقف التعرّض للمادة المسببة فورًا.'],
+     ['استنى شوية يمكن الأعراض تروح',0,'التأخير في الأنافيلاكسي خطر على الحياة.'],
+     ['اديه مضاد هيستامين بالفم',0,'مش كفاية ومش أول خطوة، والبلع خطر مع تورّم المجرى الهوائي.']]},
+   {q:'الضغط واقع والصفير زاد. الدوا الأساسي؟',o:[
+     ['Epinephrine عضلي في الفخذ الجانبي',1,'الإبينفرين العضلي هو العلاج الأول للأنافيلاكسي.'],
+     ['Epinephrine وريدي بولس كامل (1 mg)',0,'دي جرعة توقف القلب، مش للأنافيلاكسي، وفيها خطر على نظم القلب.'],
+     ['Hydrocortisone بس',0,'الكورتيزون بطيء المفعول ومش بديل عن الإبينفرين.'],
+     ['Paracetamol',0,'مالوش أي دور في الحالة دي.']]},
+   {q:'وضع المريض والتنفس؟',o:[
+     ['يتمدد وترفع رجليه + أكسجين عالي التدفق',1,'رفع الرجلين بيساعد رجوع الدم للقلب والأكسجين بيعالج نقص الأكسجة.'],
+     ['يقف يتمشى عشان يتنفس',0,'الوقوف مع هبوط الضغط خطر وممكن يسبب إغماء.'],
+     ['اديه مياه يشرب',0,'خطر اختناق مع تورّم المجرى الهوائي.'],
+     ['شيل الأكسجين لحد ما الدكتور يوصل',0,'المريض محتاج أكسجين فورًا.']]},
+   {q:'الضغط لسه واطي بعد الإبينفرين. بعدها؟',o:[
+     ['سوائل وريدية (كريستالويد) بسرعة، وكرر الإبينفرين بعد 5–15 دقيقة لو مفيش تحسن',1,'السوائل بتعوّض اتساع الأوعية، والإبينفرين ممكن يتكرر لو الاستجابة ضعيفة.'],
+     ['مدر بول (Furosemide)',0,'هيوطّي الضغط أكتر.'],
+     ['خفّض الأكسجين',0,'المريض لسه محتاج دعم تنفسي.'],
+     ['اديه مهدئ ونوّمه',0,'ممكن يخبّي تدهور الحالة ويضعف التنفس.']]}]},
+  {name:'نقص سكر الدم (Hypoglycemia)',brief:'مريض سكري 58 سنة، عرقان جدًا، مرتبك وبيرتعش. أخد الإنسولين الصبح ومأكلش.',
+   crit:{hr:122,sbp:100,dbp:58,spo2:95,rr:22},ok:{hr:76,sbp:122,dbp:78,spo2:98,rr:16},h0:38,steps:[
+   {q:'مريض سكري تعبان وعرقان ومرتبك. أول إجراء؟',o:[
+     ['قِس السكر بالجلوكوميتر فورًا',1,'تأكيد السبب بسرعة قبل العلاج، والأعراض دي شبه نقص السكر.'],
+     ['اديه جرعة إنسولين',0,'لو السكر واطي ده هيبقى قاتل.'],
+     ['سيبه ينام يرتاح',0,'نقص السكر الشديد ممكن يوصل لتشنج وغيبوبة.'],
+     ['استنى لحد ما أهله يوصلوا',0,'التأخير بيزوّد الخطر.']]},
+   {q:'السكر 38 mg/dL والمريض بقى نعسان ومش بيبلع كويس. الإجراء؟',o:[
+     ['جلوكوز وريدي (Dextrose)، أو Glucagon عضلي لو مفيش خط وريدي',1,'مع ضعف الوعي لازم علاج وريدي أو عضلي مش بالفم.'],
+     ['عصير بالفم بالعافية',0,'خطر شفط (Aspiration) لو الوعي ضعيف.'],
+     ['جرعة إنسولين عشان يتوازن',0,'ده هيوطّي السكر أكتر.'],
+     ['كمّل مراقبة بس',0,'محتاج علاج فوري.']]},
+   {q:'اتدّى الجلوكوز وبدأ يفوق. بعد حوالي 15 دقيقة؟',o:[
+     ['أعد قياس السكر وكرر العلاج لو لسه واطي',1,'إعادة القياس بتتأكد إن العلاج نجح.'],
+     ['افترض إنه تمام وامشي',0,'السكر ممكن ينزل تاني.'],
+     ['اديه إنسولين عشان يوازن',0,'مفيش مبرر، ده يعيد المشكلة.'],
+     ['امنع عنه الأكل تمامًا',0,'محتاج أكل بعد ما يفوق.']]},
+   {q:'السكر رجع طبيعي والمريض واعي. الخطوة الأخيرة؟',o:[
+     ['وجبة فيها نشويات معقدة + توثيق الحالة وإبلاغ الفريق لمراجعة جرعة الإنسولين',1,'الأكل بيمنع الانتكاسة، والتوثيق والمراجعة بيمنعوا التكرار.'],
+     ['سيبه من غير أكل',0,'خطر هبوط السكر تاني.'],
+     ['حلويات بس وخلاص',0,'هيرفع السكر مؤقتًا وبعدين ينزل تاني.'],
+     ['متسجلش الحادثة',0,'التوثيق واجب مهني.']]}]},
+  {name:'توقف القلب (Cardiac Arrest)',brief:'لقيت مريض راقد في الممر فاقد الوعي ولونه أزرق. مفيش حد حواليك غيرك.',
+   crit:{hr:0,sbp:0,dbp:0,spo2:60,rr:0},ok:{hr:84,sbp:110,dbp:70,spo2:97,rr:16},h0:28,vf:1,steps:[
+   {q:'لقيت مريض فاقد الوعي في الممر. أول حاجة؟',o:[
+     ['اتأكد من الاستجابة والتنفس/النبض (لحد 10 ثواني) وانده Code Blue',1,'التقييم السريع واستدعاء الفريق أول خطوة.'],
+     ['ابدأ أدوية من غير تقييم',0,'لازم تقييم الأول.'],
+     ['استنى الدكتور يوصل',0,'كل دقيقة تأخير بتقلل فرصة النجاة.'],
+     ['رجّه بقوة من رقبته',0,'ممكن يضر لو في إصابة بالرقبة.']]},
+   {q:'مفيش نبض ولا تنفس. دلوقتي؟',o:[
+     ['ابدأ ضغطات صدر عالية الجودة: 100–120/دقيقة وعمق 5–6 سم',1,'الضغطات المستمرة بتحافظ على تروية المخ والقلب.'],
+     ['اديه Epinephrine الأول وبعدين ضغطات',0,'الضغطات الأول، الأدوية بعد ما الفريق يجهز.'],
+     ['نفسين بس وانتظر',0,'من غير ضغطات مفيش دورة دموية.'],
+     ['ضغطات بطيئة وسطحية عشان متكسرش ضلوعه',0,'لازم عمق ومعدل كفاية حتى لو اتكسرت ضلع.']]},
+   {q:'وصل جهاز الصدمات والمونيتور بيظهر Ventricular Fibrillation. الإجراء؟',o:[
+     ['اشحن الجهاز، قول «ابعدوا»، وادّي صدمة (Defibrillation)',1,'VF إيقاع قابل للصدمة، والصدمة هي علاجه.'],
+     ['Synchronized cardioversion',0,'التزامن بيتستخدم مع نظم فيه نبض، مش VF.'],
+     ['اديه Atropine',0,'مش علاج VF.'],
+     ['كمّل ضغطات بس من غير صدمة',0,'VF محتاج صدمة بأسرع وقت.']]},
+   {q:'اتدّت الصدمة. دلوقتي؟',o:[
+     ['ارجع للضغطات فورًا لمدة دقيقتين قبل ما تقيّم الإيقاع',1,'الرجوع الفوري للضغطات بعد الصدمة هو الإجراء الموصى بيه.'],
+     ['اوقف وجس النبض دقيقة كاملة',0,'تأخير الضغطات بيقلل فرصة النجاة.'],
+     ['شيل الجهاز واتفرج',0,'لسه محتاج إنعاش مستمر.'],
+     ['كرر الصدمة فورًا من غير ضغطات',0,'لازم دورة ضغطات بين الصدمات.']]},
+   {rosc:1,q:'النبض رجع (ROSC) والمريض بدأ يتنفس. الخطوة؟',o:[
+     ['مراقبة مستمرة + ECG + أكسجين مضبوط ونقل للعناية المركزة',1,'الرعاية بعد عودة النبض بتمنع التوقف تاني.'],
+     ['رجّعه السرير وسيبه',0,'محتاج مراقبة لصيقة.'],
+     ['شيل المونيتور عشان يرتاح',0,'ممكن يتوقف تاني في أي وقت.'],
+     ['اديه مسكن قوي ونوّمه',0,'ممكن يضعف التنفس ويخبّي التدهور.']]}]}
+  ];
+
+  /* ---------- الحالة ---------- */
+  let state='idle',cas=null,step=0,h=60,tl=10,fbT=0,cur=null,log=[],good=0,lastCase=-1,rhythm='sinus',vis=false,sound=true,ac=null,flatOsc=null;
+  const dv={hr:74,sbp:118,dbp:76,spo2:98,rr:16};
+  const vE={hr:$('cb-hr'),bp:$('cb-bp'),spo2:$('cb-spo2'),rr:$('cb-rr')},vC={hr:$('cb-vhr'),bp:$('cb-vbp'),spo2:$('cb-vspo2'),rr:$('cb-vrr')};
+
+  /* ---------- الصوت ---------- */
+  function ensureAC(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();}
+  function beep(){
+    if(!sound||!ac||!vis)return;
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.frequency.value=dv.spo2<90?640:880;o.connect(g);g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+    o.start(t);o.stop(t+.14);
+  }
+  function flatTone(on){
+    if(on&&sound&&ac&&!flatOsc){flatOsc=ac.createOscillator();const g=ac.createGain();g.gain.value=.035;flatOsc.frequency.value=1000;flatOsc.connect(g);g.connect(ac.destination);flatOsc.start();}
+    else if(!on&&flatOsc){try{flatOsc.stop();}catch(e){}flatOsc=null;}
+  }
+  $('cb-snd').addEventListener('click',()=>{sound=!sound;$('cb-snd').textContent=sound?'🔊':'🔇';if(!sound)flatTone(false);else ensureAC();});
+
+  /* ---------- مخطط القلب ---------- */
+  let W=0,H=0,dpr=1,buf=[],phase=0,tt=0,acc=0,last=performance.now();
+  function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  function sampleV(){
+    if(rhythm==='flat')return(Math.random()-.5)*.02;
+    if(rhythm==='vf')return(.55*Math.sin(tt*23)+.35*Math.sin(tt*37+1)+.25*Math.sin(tt*11))*(.6+.4*Math.sin(tt*3))+(Math.random()-.5)*.08;
+    const p=phase;return .12*g(p,.14,.025)-.1*g(p,.215,.01)+g(p,.24,.012)-.2*g(p,.27,.012)+.28*g(p,.45,.04)+(Math.random()-.5)*.02;
+  }
+  function drawEcg(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(93,255,122,.07)';ctx.lineWidth=1;ctx.beginPath();
+    for(let x=0;x<W;x+=24){ctx.moveTo(x,0);ctx.lineTo(x,H);}for(let y=0;y<H;y+=24){ctx.moveTo(0,y);ctx.lineTo(W,y);}ctx.stroke();
+    const col=rhythm==='sinus'?'#5dff7a':'#ff5d5d',max=Math.floor(W/2);
+    while(buf.length>max)buf.shift();
+    ctx.beginPath();buf.forEach((v,i)=>{const x=i*2,y=H*.55-v*H*.32;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.shadowColor=col;ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0;
+  }
+
+  /* ---------- العلامات الحيوية ---------- */
+  function targets(){const c=cas||{crit:{hr:74,sbp:118,dbp:76,spo2:98,rr:16},ok:{hr:74,sbp:118,dbp:76,spo2:98,rr:16}};if(!cas)return c.ok;const t=h/100,o={};for(const k in c.crit)o[k]=lerp(c.crit[k],c.ok[k],t);return o;}
+  function updVitals(dt){
+    const t=targets(),k=Math.min(1,dt*2.5);for(const key in t)dv[key]+=(t[key]-dv[key])*k;
+    const dead=rhythm==='vf'||rhythm==='flat';
+    vE.hr.textContent=dead?'--':Math.round(dv.hr);
+    vE.bp.textContent=dead?'--/--':Math.round(dv.sbp)+'/'+Math.round(dv.dbp);
+    vE.spo2.textContent=dead&&rhythm==='flat'?'--':Math.round(dv.spo2);
+    vE.rr.textContent=dead?'--':Math.round(dv.rr);
+    const bad={hr:!dead&&(dv.hr>120||dv.hr<50),bp:dead||dv.sbp<90,spo2:dv.spo2<90,rr:!dead&&(dv.rr>28||dv.rr<10)};
+    for(const key in bad)vC[key].classList.toggle('bad',!!bad[key]&&state!=='idle');
+    $('cb-alarm').classList.toggle('on',state!=='idle'&&(bad.hr||bad.bp||bad.spo2||bad.rr));
+  }
+
+  /* ---------- الواجهة ---------- */
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function showIdle(){panel.innerHTML='<div class="cb-big">جاهز؟ 🩺</div><p>هتاخد حالة طوارئ عشوائية. كل قرار ليه 10 ثواني، والقرار الغلط أو التردد بيبوّظ علامات المريض قدامك.</p><div><button class="cb-btn" type="button" data-act="start">ابدأ الحالة 🚨</button></div>';}
+  function start(){
+    ensureAC();flatTone(false);
+    let i;do{i=Math.floor(Math.random()*CASES.length);}while(i===lastCase&&CASES.length>1);
+    lastCase=i;cas=CASES[i];step=0;h=cas.h0;good=0;log=[];rhythm=cas.vf?'vf':'sinus';buf=[];
+    ask();
+  }
+  function ask(){
+    const s=cas.steps[step];
+    if(s.rosc&&rhythm==='vf'){rhythm='sinus';}
+    cur={opts:shuffle(s.o.map(o=>({t:o[0],ok:!!o[1],why:o[2]})))};
+    state='ask';tl=10;
+    panel.innerHTML='<div class="cb-brief"><b>'+esc(cas.name)+'</b> — '+esc(cas.brief)+'</div>'
+      +'<div class="cb-sec"><span id="cb-sec">10.0</span>s &nbsp;·&nbsp; '+(step+1)+'/'+cas.steps.length+'</div><div class="cb-timer"><i id="cb-bar"></i></div>'
+      +'<div class="cb-q">'+esc(s.q)+'</div>'
+      +cur.opts.map((o,i)=>'<button type="button" class="cb-opt" data-act="opt" data-i="'+i+'">'+esc(o.t)+'</button>').join('');
+  }
+  function flash(cls){mon.classList.remove('hit-bad','hit-good');void mon.offsetWidth;mon.classList.add(cls);setTimeout(()=>mon.classList.remove(cls),600);}
+  function resolve(idx){
+    if(state!=='ask')return;
+    let ok=false,why='';
+    if(idx===null){why='الوقت خلص! التردد في الطوارئ بيكلّف.';h-=30;}
+    else{const o=cur.opts[idx];ok=o.ok;why=o.why;h+=ok?20:-24;}
+    h=clamp(h,0,100);if(ok)good++;
+    const right=cur.opts.find(o=>o.ok).t;
+    log.push({n:step+1,ok,right,timeout:idx===null});
+    flash(ok?'hit-good':'hit-bad');
+    state='fb';fbT=ok?2.2:3.4;
+    panel.innerHTML='<div class="cb-fb '+(ok?'ok':'no')+'"><h4>'+(ok?'✓ قرار صح':(idx===null?'⏱ الوقت خلص':'✗ قرار غلط'))+'</h4>'+esc(why)+(ok?'':'<br><small>الصح كان: '+esc(right)+'</small>')+'</div>';
+  }
+  function end(win){
+    state='end';
+    if(win){
+      if(rhythm==='vf')rhythm='sinus';h=Math.max(h,60);
+      try{if(typeof burst==='function')burst();}catch(e){}
+      const verdict=h>=70?'ممتاز! المريض مستقر بفضلك':'المريض نجا بالعافية.. راجع الأخطاء';
+      panel.innerHTML='<div class="cb-big">✅ المريض عاش</div><p>'+verdict+'<br>قرارات صح: <b>'+good+'</b> من '+cas.steps.length+'</p>'+misses()+'<div><button class="cb-btn" type="button" data-act="start">حالة جديدة 🚨</button></div>';
+    }else{
+      rhythm='flat';flatTone(true);flash('hit-bad');
+      panel.innerHTML='<div class="cb-big" style="color:#ff5d5d">💀 فقدنا المريض</div><p>المريض وقف نبضه. قرارات صح: <b>'+good+'</b> من '+cas.steps.length+'. التدريب أحسن من التجربة الحقيقية.</p>'+misses()+'<div><button class="cb-btn" type="button" data-act="start">حاول تاني</button></div>';
+    }
+  }
+  function misses(){
+    const m=log.filter(l=>!l.ok);if(!m.length)return '';
+    return '<div class="cb-miss"><b>راجع:</b><br>'+m.map(l=>'الخطوة '+l.n+': '+esc(l.right)).join('<br>')+'</div>';
+  }
+  panel.addEventListener('click',e=>{
+    const b=e.target.closest('[data-act]');if(!b)return;
+    if(b.dataset.act==='start')start();
+    else if(b.dataset.act==='opt')resolve(+b.dataset.i);
+  });
+
+  /* ---------- الحلقة ---------- */
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!vis){last=now;return;}
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(state==='ask'){
+      tl-=dt;h-=.6*dt;
+      const sec=$('cb-sec'),bar=$('cb-bar');if(sec)sec.textContent=Math.max(0,tl).toFixed(1);if(bar)bar.style.width=Math.max(0,tl*10)+'%';
+      if(h<=0){h=0;end(false);}else if(tl<=0)resolve(null);
+    }else if(state==='fb'){
+      fbT-=dt;
+      if(fbT<=0){
+        if(h<=0)end(false);else{step++;if(step>=cas.steps.length)end(true);else ask();}
+      }
+    }
+    updVitals(dt);
+    tt+=dt;acc+=dt;
+    while(acc>=1/60){
+      acc-=1/60;
+      if(rhythm==='sinus'){phase+=Math.max(20,dv.hr)/3600;if(phase>=1){phase-=1;beep();}}
+      buf.push(sampleV());
+    }
+    drawEcg();
+  }
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(!vis)flatTone(false);else if(rhythm==='flat')flatTone(true);}).observe(root);
+  addEventListener('resize',resize);resize();showIdle();requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* زرار Code Blue العايم: يختفي لما القسم يظهر */
+(function(){
+  const fab=document.getElementById('cb-fab'),sec=document.getElementById('codeblue');if(!fab||!sec)return;
+  let closed=false,inView=false,topIn=true;
+  const upd=()=>fab.classList.toggle('off',closed||inView||topIn||document.documentElement.classList.contains('nh-intro'));
+  new IntersectionObserver(en=>{inView=en[0].isIntersecting;upd();},{threshold:.15}).observe(sec);
+  addEventListener('scroll',()=>{topIn=scrollY<260;upd();},{passive:true});
+  document.getElementById('cb-fab-x').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closed=true;upd();});
+  upd();setInterval(upd,800);
 })();
 </script>
 </body>
