@@ -493,3 +493,9 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
+
+/* تحميل إضافة التحديات (حالة اليوم · OSCE · ECG) */
+(function () {
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "./nhx2.css"; document.head.appendChild(l);
+  var s = document.createElement("script"); s.src = "./nhx2.js"; s.defer = true; document.body.appendChild(s);
+})();
