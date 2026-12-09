@@ -1,27 +1,71 @@
-/* NurseHub — المصباح + بطاقة الممرض/ة (إضافة مستقلة، بادئة nhx-) */
+/* NurseHub — أدوات الطالب: مصباح، بطاقة، بحث، محفوظات، مراجعة أخطاء، حاسبة، وردية مذاكرة (بادئة nhx-) */
 #nhx-lamp{position:fixed;inset:0;z-index:44;pointer-events:none;opacity:0;transition:opacity .6s;
   background:radial-gradient(circle var(--r,230px) at var(--x,50%) var(--y,50%),rgba(255,196,110,.13) 0,rgba(255,196,110,.04) 28%,rgba(2,5,8,0) 46%,rgba(2,5,8,.80) 100%)}
 html.dark.nhx-lamp-on #nhx-lamp{opacity:1}
-#nhx-dock{position:fixed;left:16px;bottom:128px;z-index:46;display:flex;flex-direction:column;gap:8px;font-family:Cairo,sans-serif}
-.nhx-fb{display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;font-weight:800;font-size:.82rem;cursor:pointer;
-  color:#e8fffb;background:rgba(5,15,20,.88);border:1px solid rgba(95,243,224,.45);backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+html:not(.dark) #nhx-lampbtn{display:none}
+
+#nhx-dock{position:fixed;left:16px;bottom:128px;z-index:46;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-family:Cairo,sans-serif}
+html.nh-intro #nhx-dock{display:none}
+#nhx-menu{display:none;flex-direction:column;gap:6px;align-items:flex-start}
+#nhx-menu.on{display:flex}
+.nhx-fb{display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;font-weight:800;font-size:.82rem;cursor:pointer;white-space:nowrap;
+  color:#e8fffb;background:rgba(5,15,20,.9);border:1px solid rgba(95,243,224,.45);backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .nhx-fb:hover{transform:translateY(-2px)}.nhx-fb:active{transform:scale(.95)}
 .nhx-fb[aria-pressed="true"]{color:#2a1700;background:#ffc46e;border-color:#ffc46e;box-shadow:0 0 22px rgba(255,196,110,.55)}
-html:not(.dark) #nhx-lampbtn{display:none}
-#nhx-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,12,.82);backdrop-filter:blur(6px);font-family:Cairo,sans-serif;direction:rtl}
-#nhx-modal.on{display:flex}
-.nhx-box{width:min(440px,100%);max-height:94vh;overflow:auto;border-radius:20px;padding:20px;color:#e8fffb;background:#071217;border:1px solid rgba(95,243,224,.35);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
-.nhx-box h3{font:800 1.3rem 'Readex Pro',Cairo,sans-serif;color:#5ff3e0;margin-bottom:.2rem}
-.nhx-box p{color:#9fb8bd;font-size:.85rem;margin-bottom:1rem}
+#nhx-hub{color:#041014;background:#5ff3e0;border-color:#5ff3e0}
+.nhx-badge{background:#ff5d5d;color:#fff;border-radius:999px;padding:0 .45rem;font-size:.7rem;line-height:1.35}
+.nhx-badge:empty{display:none}
+.nhx-chip{padding:.4rem .8rem;border-radius:999px;font-weight:800;font-size:.75rem;color:#ffd9a0;background:rgba(5,15,20,.9);border:1px solid rgba(255,196,110,.5)}
+.nhx-chip[hidden]{display:none}
+
+.nhx-ov{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,12,.82);backdrop-filter:blur(6px);font-family:Cairo,sans-serif;direction:rtl}
+.nhx-ov.on{display:flex}
+.nhx-box{width:min(460px,100%);max-height:94vh;overflow:auto;border-radius:20px;padding:20px;color:#e8fffb;background:#071217;border:1px solid rgba(95,243,224,.35);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.nhx-box h3{font:800 1.3rem 'Readex Pro',Cairo,sans-serif;color:#5ff3e0;margin-bottom:.6rem}
+.nhx-box p{color:#9fb8bd;font-size:.85rem;margin-bottom:.8rem;line-height:1.7}
 .nhx-box label{display:block;font-weight:700;font-size:.8rem;color:#9fb8bd;margin:.7rem 0 .3rem}
 .nhx-box input,.nhx-box select{width:100%;padding:.7rem .9rem;border-radius:12px;color:#fff;background:#0a1a22;border:1px solid #1d3e49;font:600 1rem Cairo,sans-serif}
-.nhx-box input:focus,.nhx-box select:focus{outline:2px solid #5ff3e0;outline-offset:1px}
+.nhx-box input:focus,.nhx-box select:focus,.nhx-fb:focus-visible,.nhx-box button:focus-visible{outline:2px solid #5ff3e0;outline-offset:2px}
+.nhx-x{float:left;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer}
 .nhx-go{width:100%;margin-top:1rem;padding:.85rem;border-radius:14px;font:900 1rem Cairo,sans-serif;color:#041014;background:#5ff3e0;cursor:pointer}
-#nhx-out{display:none;margin-top:1rem;text-align:center}
-#nhx-out canvas{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid rgba(95,243,224,.3)}
+.nhx-muted{color:#9fb8bd}
 .nhx-row{display:flex;gap:8px;margin-top:.8rem}
 .nhx-row button{flex:1;padding:.7rem;border-radius:12px;font:800 .9rem Cairo,sans-serif;cursor:pointer;color:#041014;background:#ffc46e}
 .nhx-row button.alt{background:#6ec1ff}
-.nhx-x{float:left;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer}
-@media (max-width:640px){#nhx-dock{bottom:132px}.nhx-fb{font-size:.75rem;padding:.5rem .8rem}}
-@media print{#nhx-lamp,#nhx-dock,#nhx-modal{display:none!important}}
+#nhx-out{display:none;margin-top:1rem;text-align:center}
+#nhx-out canvas{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid rgba(95,243,224,.3)}
+
+.nhx-item{display:flex;gap:.6rem;align-items:center;width:100%;text-align:right;padding:.6rem .8rem;margin-top:.4rem;border-radius:12px;color:#e8fffb;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer;font:700 .9rem Cairo,sans-serif}
+.nhx-item:hover{border-color:#5ff3e0;background:rgba(95,243,224,.08)}
+.nhx-item small{display:block;color:#9fb8bd;font-weight:600;font-size:.72rem}
+.nhx-item .nhx-ic{flex:none;font-size:1.1rem}
+.nhx-item .nhx-tx{flex:1;min-width:0}
+.nhx-item .nhx-rm{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(255,93,93,.15);color:#ff9b9b}
+
+.nhx-star{position:absolute;top:10px;left:10px;z-index:5;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.88);color:#94a3b8;font-size:1.15rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nhx-star.on{color:#f59e0b}
+
+.nhx-opt{display:block;width:100%;text-align:right;padding:.75rem .95rem;margin-top:.5rem;border-radius:12px;font:700 .95rem/1.6 Cairo,sans-serif;color:#e6f2f4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+.nhx-opt:hover:not(:disabled){border-color:#5ff3e0}
+.nhx-opt.ok{border-color:#5dff7a;background:rgba(93,255,122,.12)}
+.nhx-opt.no{border-color:#ff5d5d;background:rgba(255,93,93,.12)}
+.nhx-q{font-weight:800;font-size:1.05rem;line-height:1.8;color:#fff}
+.nhx-fbk{margin-top:.8rem;padding:.7rem .9rem;border-radius:12px;background:rgba(110,193,255,.1);border:1px solid rgba(110,193,255,.35);color:#cfe0e3;font-size:.85rem;line-height:1.7}
+
+.nhx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.6rem}
+.nhx-tab{padding:.4rem .8rem;border-radius:999px;font:800 .8rem Cairo,sans-serif;color:#9fb8bd;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.nhx-tab[aria-selected="true"]{color:#041014;background:#5ff3e0;border-color:#5ff3e0}
+.nhx-res{margin-top:.9rem;padding:.8rem 1rem;border-radius:12px;background:rgba(95,243,224,.08);border:1px solid rgba(95,243,224,.3);font-weight:800;line-height:1.9;direction:rtl}
+.nhx-res b{color:#5ff3e0;font-family:'Readex Pro',Cairo,sans-serif}
+.nhx-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.nhx-table td{padding:.5rem .6rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.nhx-table td:last-child{direction:ltr;text-align:left;color:#5ff3e0;font-weight:800}
+.nhx-warn{font-size:.75rem;color:#ffd9a0;margin-top:.8rem;line-height:1.7}
+
+.nhx-big{font:800 4rem/1 'Readex Pro',Cairo,sans-serif;color:#5ff3e0;text-align:center;direction:ltr;text-shadow:0 0 28px rgba(95,243,224,.5);margin:.4rem 0 1rem}
+.nhx-tube{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.nhx-tube i{display:block;height:100%;width:0;background:linear-gradient(to left,#5ff3e0,#6ec1ff);box-shadow:0 0 12px #5ff3e0;transition:width .5s linear}
+
+@media (max-width:640px){#nhx-dock{bottom:132px}.nhx-fb{font-size:.75rem;padding:.5rem .8rem}.nhx-big{font-size:3.2rem}}
+@media (prefers-reduced-motion:reduce){.nhx-tube i,.nhx-fb{transition:none}}
+@media print{#nhx-lamp,#nhx-dock,.nhx-ov{display:none!important}}
