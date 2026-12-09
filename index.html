@@ -3,13 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NurseHub | منصة طلاب كلية التمريض - جامعة بني سويف</title>
+
+    <!-- SEO: Basic -->
+    <meta name="description" content="NurseHub منصة طلابية لطلاب كلية التمريض بجامعة بني سويف: كتب ومراجع PDF، ملخصات ذكية، فيديوهات شرح العملي والنظري، واختبارات MCQ ومجتمع تليجرام للدفعة.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://nursehub-eg.vercel.app/">
+    <link rel="alternate" hreflang="ar" href="https://nursehub-eg.vercel.app/">
+    <meta name="author" content="NurseHub">
+
+    <!-- SEO: Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NurseHub">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:url" content="https://nursehub-eg.vercel.app/">
+    <meta property="og:title" content="NurseHub | كتب وملخصات وكويزات لطلاب تمريض جامعة بني سويف">
+    <meta property="og:description" content="NurseHub منصة طلابية لطلاب كلية التمريض بجامعة بني سويف: كتب ومراجع PDF، ملخصات ذكية، فيديوهات شرح العملي والنظري، واختبارات MCQ ومجتمع تليجرام للدفعة.">
+
+    <!-- SEO: Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="NurseHub | كتب وملخصات وكويزات لطلاب تمريض جامعة بني سويف">
+    <meta name="twitter:description" content="NurseHub منصة طلابية لطلاب كلية التمريض بجامعة بني سويف: كتب ومراجع PDF، ملخصات ذكية، فيديوهات شرح العملي والنظري، واختبارات MCQ ومجتمع تليجرام للدفعة.">
+
+    <!-- SEO: Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nursehub-eg.vercel.app/#organization",
+      "name": "NurseHub",
+      "url": "https://nursehub-eg.vercel.app/",
+      "description": "مبادرة طلابية تقدم مواد دراسية لطلاب كلية التمريض بجامعة بني سويف."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nursehub-eg.vercel.app/#website",
+      "url": "https://nursehub-eg.vercel.app/",
+      "name": "NurseHub",
+      "inLanguage": "ar",
+      "description": "NurseHub منصة طلابية لطلاب كلية التمريض بجامعة بني سويف: كتب ومراجع PDF، ملخصات ذكية، فيديوهات شرح العملي والنظري، واختبارات MCQ ومجتمع تليجرام للدفعة.",
+      "publisher": {
+        "@id": "https://nursehub-eg.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nursehub-eg.vercel.app/#webpage",
+      "url": "https://nursehub-eg.vercel.app/",
+      "name": "NurseHub | كتب وملخصات وكويزات لطلاب تمريض جامعة بني سويف",
+      "description": "NurseHub منصة طلابية لطلاب كلية التمريض بجامعة بني سويف: كتب ومراجع PDF، ملخصات ذكية، فيديوهات شرح العملي والنظري، واختبارات MCQ ومجتمع تليجرام للدفعة.",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://nursehub-eg.vercel.app/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "التمريض"
+      },
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": "طلاب كلية التمريض"
+      }
+    }
+  ]
+}
+    </script>
+    <title>NurseHub | كتب وملخصات وكويزات لطلاب تمريض جامعة بني سويف</title>
     
     <!-- Google Fonts: Cairo & Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
     
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -352,6 +422,7 @@
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg-900 dark:text-slate-100 antialiased selection:bg-medical-500 selection:text-white">
+<noscript><p style="padding:1rem;text-align:center">NurseHub: منصة طلاب كلية التمريض بجامعة بني سويف، كتب وملخصات وفيديوهات واختبارات MCQ. فعّل JavaScript لعرض المحتوى.</p></noscript>
 <div id="intro" aria-hidden="true">
     <button id="intro-skip" type="button">تخطّي</button>
     <div id="intro-msg" style="font:700 1rem Cairo,sans-serif;color:#9fb8bd;min-height:1.6em">جاري فحص العلامات الحيوية…</div>
@@ -441,7 +512,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-6 font-bold text-sm text-slate-600 dark:text-slate-300">
+                <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6 font-bold text-sm text-slate-600 dark:text-slate-300">
                     <a href="#codeblue" class="cb-nav"><i></i>Code Blue</a>
                     <a href="#years-section" class="nav-link hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الفرق الدراسية</a>
                     <a href="#books-section" class="nav-link nav-books hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الكتب والمراجع</a>
@@ -515,7 +586,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden medical-grid bg-gradient-to-b from-medical-50/95 via-white to-slate-50 dark:from-darkbg-800 dark:via-darkbg-900 dark:to-darkbg-900 pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/60 dark:border-slate-800">
+    <section aria-labelledby="hero-title" class="relative overflow-hidden medical-grid bg-gradient-to-b from-medical-50/95 via-white to-slate-50 dark:from-darkbg-800 dark:via-darkbg-900 dark:to-darkbg-900 pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/60 dark:border-slate-800">
         <!-- Animated Decorative Ambient Blobs -->
         <div class="absolute top-10 right-10 w-80 h-80 bg-medical-300/25 dark:bg-medical-500/10 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
         <div class="absolute bottom-10 left-10 w-96 h-96 bg-sky-300/25 dark:bg-sky-500/10 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
@@ -1124,7 +1195,7 @@
       function applySiteSettings() {
         const sName = setting('site_name', 'NurseHub');
         const sTag = setting('site_tagline', 'تمريض جامعة بني سويف');
-        document.title = sName + ' | ' + sTag;
+        if (setting('site_name') || setting('site_tagline')) document.title = sName + ' | ' + sTag;
         const navName = document.getElementById('nav-site-name'); if (navName) navName.textContent = sName;
         const navTag = document.getElementById('nav-site-tagline'); if (navTag) navTag.textContent = sTag;
 
@@ -1348,7 +1419,7 @@
         host.innerHTML=rows.length?rows.map((v, i)=>`
           <div style="animation-delay: ${i * 85}ms" class="stagger-item bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden card-hover group">
             <div class="relative h-48 bg-gradient-to-br from-medical-700 to-slate-800 flex items-center justify-center overflow-hidden">
-              ${cleanUrl(videoThumb(v))?`<img src="${safeUrl(videoThumb(v))}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
+              ${cleanUrl(videoThumb(v))?`<img src="${safeUrl(videoThumb(v))}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${safe(v.title||'')}">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
               <button onclick="openVideoModal(${safe(JSON.stringify(String(v.title||'')))},${safe(JSON.stringify(String(v.description||'')))},${safe(JSON.stringify(String(v.video_url||'')))})" class="relative z-10 w-16 h-16 rounded-full bg-medical-500 hover:bg-medical-400 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 active:scale-95">
                 <i class="fa-solid fa-play text-xl mr-0.5"></i>
               </button>
