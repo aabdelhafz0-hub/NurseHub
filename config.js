@@ -19,9 +19,15 @@ publishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWG
 
   // (اختياري) رابط CSV كامل لورقة معينة، وله الأولوية على sheetGids
   sheetUrls: {
-    SiteSettings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=1012671871&single=true&output=csv"
-  },
-
+sheetUrls: {
+  AcademicSubjects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=517028391&single=true&output=csv",
+  Books: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=1134502325&single=true&output=csv",
+  Summaries: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=939048699&single=true&output=csv",
+  QuizQuestions: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=723491376&single=true&output=csv",
+  Videos: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=2085881065&single=true&output=csv",
+  SiteSettings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=1544167997&single=true&output=csv",
+  CommunityQuestions: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=519602177&single=true&output=csv"
+},
   sheetNames: [
     "AcademicSubjects",
     "Books",
