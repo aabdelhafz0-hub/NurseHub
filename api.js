@@ -7,31 +7,46 @@
   const SHEETS = Array.isArray(cfg.sheetNames) ? cfg.sheetNames : [];
   const CACHE_MS = Math.max(0, Number(cfg.cacheMinutes ?? 3)) * 60 * 1000;
   const TIMEOUT_MS = Math.max(3, Number(cfg.timeoutSeconds ?? 12)) * 1000;
-  const STORE_KEY = "nursehub_sheets_v1";
+  const STORE_KEY = "nursehub_sheets_v2";
   const memory = new Map();
   let lastErrors = {};
 
-  /* ---------- الرابط ---------- */
-  function csvUrl(sheet) {
+  /* ---------- الروابط (بالترتيب، أول رابط يرجّع الورقة الصح هو اللي يتستخدم) ---------- */
+  const SPREADSHEET_ID = String(cfg.spreadsheetId || "").trim();
+  const REQUIRED = {
+    AcademicSubjects: "subject_name", Books: "title", Summaries: "title", QuizQuestions: "question",
+    Videos: "title", SiteSettings: "setting_key", CommunityQuestions: "question_text"
+  };
+
+  function stamp(url) { url.searchParams.set("_", String(Date.now())); return url.toString(); }
+
+  function csvUrls(sheet) {
+    const list = [];
     const direct = String((cfg.sheetUrls || {})[sheet] || "").trim();
     const gid = String((cfg.sheetGids || {})[sheet] || "").trim();
-    let url;
 
-    if (direct) {
-      url = new URL(direct);
-    } else {
-      if (!PUBLISHED_URL) throw new Error("لم يتم ضبط رابط Google Sheets المنشور في config.js");
-      url = new URL(PUBLISHED_URL);
-      url.searchParams.set("output", "csv");
-      if (gid) {
-        url.searchParams.set("gid", gid);
-        url.searchParams.set("single", "true");
-      } else {
-        url.searchParams.set("sheet", sheet); // احتياطي: بالاسم
-      }
+    if (direct) list.push(stamp(new URL(direct)));
+
+    if (PUBLISHED_URL && gid) {
+      const u = new URL(PUBLISHED_URL);
+      u.searchParams.set("output", "csv"); u.searchParams.set("gid", gid); u.searchParams.set("single", "true");
+      list.push(stamp(u));
     }
-    url.searchParams.set("_", String(Date.now()));
-    return url.toString();
+    // قراءة بالاسم عبر gviz (محتاجة الشيت يكون Anyone with the link: Viewer)
+    if (SPREADSHEET_ID) {
+      const g = new URL("https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/gviz/tq");
+      g.searchParams.set("tqx", "out:csv");
+      if (gid) g.searchParams.set("gid", gid); else g.searchParams.set("sheet", sheet);
+      list.push(stamp(g));
+    }
+    // آخر محاولة: الاسم على الرابط المنشور (أحيانًا بيرجّع أول ورقة، فبنتحقق من الأعمدة)
+    if (PUBLISHED_URL && !gid) {
+      const u = new URL(PUBLISHED_URL);
+      u.searchParams.set("output", "csv"); u.searchParams.set("sheet", sheet);
+      list.push(stamp(u));
+    }
+    if (!list.length) throw new Error("لم يتم ضبط رابط Google Sheets المنشور في config.js");
+    return list;
   }
 
   /* ---------- CSV ---------- */
@@ -77,11 +92,11 @@
   }
 
   /* ---------- الجلب ---------- */
-  async function fetchText(name) {
+  async function fetchText(name, url) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     try {
-      const response = await fetch(csvUrl(name), { method: "GET", cache: "no-store", signal: ctrl.signal });
+      const response = await fetch(url, { method: "GET", cache: "no-store", signal: ctrl.signal });
       if (!response.ok) throw new Error("تعذرت قراءة ورقة " + name + " (" + response.status + ")");
       const raw = await response.text();
       if (/^\s*</.test(raw)) {
@@ -96,26 +111,38 @@
     }
   }
 
+  function toObjects(matrix) {
+    if (!matrix.length) return { headers: [], data: [] };
+    const headers = matrix.shift().map(h => String(h).replace(/^\uFEFF/, "").trim());
+    const data = matrix
+      .filter(r => r.some(v => String(v).trim() !== ""))
+      .map(r => {
+        const obj = {};
+        headers.forEach((header, i) => { if (header) obj[header] = normalize(r[i] ?? ""); });
+        return obj;
+      });
+    return { headers, data };
+  }
+
   async function readSheet(name) {
     const cached = memory.get(name);
     if (cached && Date.now() - cached.time < CACHE_MS) return cached.data;
 
-    let raw;
-    try { raw = await fetchText(name); }
-    catch (first) { raw = await fetchText(name); } // محاولة ثانية
-
-    const matrix = parseCSV(raw);
-    let data = [];
-    if (matrix.length) {
-      const headers = matrix.shift().map(h => String(h).replace(/^\uFEFF/, "").trim());
-      data = matrix
-        .filter(r => r.some(v => String(v).trim() !== ""))
-        .map(r => {
-          const obj = {};
-          headers.forEach((header, i) => { if (header) obj[header] = normalize(r[i] ?? ""); });
-          return obj;
-        });
+    const need = REQUIRED[name];
+    let lastErr = null, data = null;
+    for (const url of csvUrls(name)) {
+      try {
+        const raw = await fetchText(name, url);
+        const parsed = toObjects(parseCSV(raw));
+        // لو الرابط رجّع ورقة غلط (غالبًا أول ورقة) نرفضها بدل ما نعرض بيانات خاطئة
+        if (need && parsed.headers.length && !parsed.headers.includes(need)) {
+          throw new Error("الرابط رجّع ورقة غير ورقة " + name + ". اضبط رقم gid الخاص بها في config.js");
+        }
+        data = parsed.data; break;
+      } catch (e) { lastErr = e; }
     }
+    if (data === null) throw lastErr || new Error("تعذرت قراءة ورقة " + name);
+
     memory.set(name, { time: Date.now(), data });
     saveStore(name, data);
     return data;
