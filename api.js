@@ -6,29 +6,35 @@
   const PUBLISHED_URL = String(cfg.publishedUrl || "").trim().replace(/\/+$/, "");
   const SHEETS = Array.isArray(cfg.sheetNames) ? cfg.sheetNames : [];
   const CACHE_MS = Math.max(0, Number(cfg.cacheMinutes ?? 3)) * 60 * 1000;
-  const cache = new Map();
+  const TIMEOUT_MS = Math.max(3, Number(cfg.timeoutSeconds ?? 12)) * 1000;
+  const STORE_KEY = "nursehub_sheets_v1";
+  const memory = new Map();
+  let lastErrors = {};
 
+  /* ---------- الرابط ---------- */
   function csvUrl(sheet) {
-    // استخدم الرابط المباشر للورقة إذا كان موجودًا في config.js.
-    const directUrl = String((cfg.sheetUrls || {})[sheet] || "").trim();
-    if (directUrl) {
-      const url = new URL(directUrl);
-      url.searchParams.set("_", String(Date.now()));
-      return url.toString();
-    }
+    const direct = String((cfg.sheetUrls || {})[sheet] || "").trim();
+    const gid = String((cfg.sheetGids || {})[sheet] || "").trim();
+    let url;
 
-    if (!PUBLISHED_URL) {
-      throw new Error("لم يتم ضبط رابط Google Sheets المنشور في config.js");
+    if (direct) {
+      url = new URL(direct);
+    } else {
+      if (!PUBLISHED_URL) throw new Error("لم يتم ضبط رابط Google Sheets المنشور في config.js");
+      url = new URL(PUBLISHED_URL);
+      url.searchParams.set("output", "csv");
+      if (gid) {
+        url.searchParams.set("gid", gid);
+        url.searchParams.set("single", "true");
+      } else {
+        url.searchParams.set("sheet", sheet); // احتياطي: بالاسم
+      }
     }
-
-    // رابط احتياطي للأوراق التي لم نضف رابط CSV مباشرًا لها بعد.
-    const url = new URL(PUBLISHED_URL);
-    url.searchParams.set("output", "csv");
-    url.searchParams.set("sheet", sheet);
     url.searchParams.set("_", String(Date.now()));
     return url.toString();
   }
 
+  /* ---------- CSV ---------- */
   function parseCSV(input) {
     const rows = [];
     let row = [], field = "", quoted = false;
@@ -57,68 +63,107 @@
     return s;
   }
 
+  /* ---------- نسخة محفوظة على الجهاز (تعمل لو النت ضعيف) ---------- */
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function saveStore(name, data) {
+    try {
+      const store = loadStore();
+      store[name] = { time: Date.now(), data };
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    } catch (e) { /* التخزين ممتلئ أو غير متاح — نتجاهل */ }
+  }
+
+  /* ---------- الجلب ---------- */
+  async function fetchText(name) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const response = await fetch(csvUrl(name), { method: "GET", cache: "no-store", signal: ctrl.signal });
+      if (!response.ok) throw new Error("تعذرت قراءة ورقة " + name + " (" + response.status + ")");
+      const raw = await response.text();
+      if (/^\s*</.test(raw)) {
+        throw new Error("Google Sheets لم يُرجع CSV للورقة " + name + ". تأكد من نشر هذه الورقة ضمن Publish to web.");
+      }
+      return raw;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("انتهت مهلة تحميل ورقة " + name);
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function readSheet(name) {
-    const cached = cache.get(name);
+    const cached = memory.get(name);
     if (cached && Date.now() - cached.time < CACHE_MS) return cached.data;
 
-    const response = await fetch(csvUrl(name), {
-      method: "GET",
-      cache: "no-store"
-    });
-    if (!response.ok) {
-      throw new Error("تعذرت قراءة ورقة " + name + " (" + response.status + ")");
-    }
-
-    const raw = await response.text();
-    if (/^\s*</.test(raw)) {
-      throw new Error(
-        "Google Sheets لم يُرجع CSV للورقة " + name +
-        ". تأكد من نشر هذه الورقة ضمن Publish to web وإتاحتها للعرض."
-      );
-    }
+    let raw;
+    try { raw = await fetchText(name); }
+    catch (first) { raw = await fetchText(name); } // محاولة ثانية
 
     const matrix = parseCSV(raw);
-    if (!matrix.length) return [];
-
-    const headers = matrix.shift().map(h =>
-      String(h).replace(/^\uFEFF/, "").trim()
-    );
-    const data = matrix
-      .filter(r => r.some(v => String(v).trim() !== ""))
-      .map(r => {
-        const obj = {};
-        headers.forEach((header, i) => {
-          if (header) obj[header] = normalize(r[i] ?? "");
+    let data = [];
+    if (matrix.length) {
+      const headers = matrix.shift().map(h => String(h).replace(/^\uFEFF/, "").trim());
+      data = matrix
+        .filter(r => r.some(v => String(v).trim() !== ""))
+        .map(r => {
+          const obj = {};
+          headers.forEach((header, i) => { if (header) obj[header] = normalize(r[i] ?? ""); });
+          return obj;
         });
-        return obj;
-      });
-
-    cache.set(name, { time: Date.now(), data });
+    }
+    memory.set(name, { time: Date.now(), data });
+    saveStore(name, data);
     return data;
   }
 
-  async function getAllData() {
-    const pairs = await Promise.all(
-      SHEETS.map(async name => [name, await readSheet(name)])
-    );
-    const data = Object.fromEntries(pairs);
-
-    // Convert SiteSettings rows into { setting_key: setting_value }.
+  function buildResult(data) {
     const settings = {};
     (data.SiteSettings || []).forEach(row => {
       const key = String(row.setting_key || row.key || "").trim();
       if (key) settings[key] = row.setting_value ?? row.value ?? "";
     });
-    data.SiteSettings = settings;
+    return Object.assign({}, data, { SiteSettings: settings });
+  }
 
-    return data;
+  /* آخر نسخة ناجحة محفوظة على الجهاز، للعرض الفوري */
+  function getCached() {
+    const store = loadStore();
+    const names = Object.keys(store);
+    if (!names.length) return null;
+    const data = {};
+    SHEETS.forEach(n => { data[n] = (store[n] && store[n].data) || []; });
+    return buildResult(data);
+  }
+
+  /* ورقة فاشلة لا تُسقط الموقع كله: نستخدم آخر نسخة محفوظة لها */
+  async function getAllData() {
+    const store = loadStore();
+    lastErrors = {};
+    const results = await Promise.allSettled(SHEETS.map(n => readSheet(n)));
+    const data = {};
+    results.forEach((res, i) => {
+      const name = SHEETS[i];
+      if (res.status === "fulfilled") {
+        data[name] = res.value;
+      } else {
+        lastErrors[name] = res.reason && res.reason.message ? res.reason.message : String(res.reason);
+        data[name] = (store[name] && store[name].data) || [];
+        console.warn("NurseHub:", lastErrors[name]);
+      }
+    });
+    return buildResult(data);
   }
 
   window.NurseHubAPI = {
     getAllData,
-    refresh: () => {
-      cache.clear();
-      return getAllData();
-    }
+    getCached,
+    refresh: () => { memory.clear(); return getAllData(); },
+    get lastErrors() { return lastErrors; },
+    _parseCSV: parseCSV
   };
 })();

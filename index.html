@@ -8,7 +8,7 @@
     <!-- Google Fonts: Cairo & Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,22 +25,13 @@
                     },
                     colors: {
                         medical: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            300: '#5eead4',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                            950: '#042f2e',
+                            50: '#effffc', 100: '#d3fbf5', 200: '#a7f3ea', 300: '#6fe9dc', 400: '#33dccb',
+                            500: '#14c4b5', 600: '#0aa398', 700: '#0b7f7a', 800: '#0d5f60', 900: '#0a4348', 950: '#061f25',
                         },
                         darkbg: {
-                            900: '#070d19',
-                            800: '#0f172a',
-                            700: '#1e293b',
+                            900: '#050f14',
+                            800: '#0a1a22',
+                            700: '#12303a',
                         }
                     },
                     animation: {
@@ -227,9 +218,90 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #0f766e; }
+    
+
+        /* ---- Monitor theme ---- */
+        h1, h2, h3 { font-family: 'Readex Pro', 'Cairo', sans-serif; letter-spacing: -0.01em; }
+        html body .rounded-3xl { border-radius: 10px; }
+        html body .rounded-2xl { border-radius: 8px; }
+        html body .card-hover:hover { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px); }
+        @keyframes qshake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+        .quiz-shake { animation: qshake .5s ease; border-color: #ff7a7a !important; box-shadow: 0 0 0 3px rgba(255,122,122,.35), 0 20px 40px -12px rgba(255,122,122,.3) !important; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+        ::view-transition-old(root) { z-index: 1; } ::view-transition-new(root) { z-index: 2; }
+        .card-hover::after { content: ""; position: absolute; inset: 7px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s;
+            --k: #14c4b5;
+            background:
+              linear-gradient(var(--k),var(--k)) top left/12px 1.5px no-repeat, linear-gradient(var(--k),var(--k)) top left/1.5px 12px no-repeat,
+              linear-gradient(var(--k),var(--k)) top right/12px 1.5px no-repeat, linear-gradient(var(--k),var(--k)) top right/1.5px 12px no-repeat,
+              linear-gradient(var(--k),var(--k)) bottom left/12px 1.5px no-repeat, linear-gradient(var(--k),var(--k)) bottom left/1.5px 12px no-repeat,
+              linear-gradient(var(--k),var(--k)) bottom right/12px 1.5px no-repeat, linear-gradient(var(--k),var(--k)) bottom right/1.5px 12px no-repeat; }
+        .card-hover:hover::after { opacity: 1; }
+        .vitals { background: #050f14; border-block: 1px solid rgba(95,243,224,.28); }
+        .vital { position: relative; padding: 18px 20px 10px; border-inline-start: 1px solid rgba(95,243,224,.12); overflow: hidden; }
+        .vital-label { display: flex; align-items: center; gap: 8px; color: #9fb8bd; font-size: .82rem; font-weight: 700; }
+        .vital-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); animation: vblink 1.6s ease-in-out infinite; }
+        .vital-num { font: 800 clamp(2.2rem,5vw,3.4rem)/1.1 'Readex Pro','Cairo',sans-serif; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); font-variant-numeric: tabular-nums; }
+        .vital-trace { display: block; width: 100%; height: 34px; margin-top: 6px; }
+        .vital-trace path { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1000; animation: vtrace 3.4s linear infinite; }
+        @keyframes vtrace { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+        @keyframes vblink { 50% { opacity: .35; } }
+        :focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+            .stagger-item, .reveal { opacity: 1 !important; transform: none !important; }
+        }
+    
+        #intro { display: none; position: fixed; inset: 0; z-index: 100; background: #050f14; color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; clip-path: circle(150% at 50% 42%); }
+        html.nh-intro #intro { display: flex; }
+        html.nh-intro body { overflow: hidden; }
+        #intro-skip { position: absolute; top: 16px; left: 16px; padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); color: #cbd5e1; font-weight: 700; font-size: .85rem; background: transparent; cursor: pointer; }
     </style>
+<script>
+    try { if (!sessionStorage.getItem('nh_intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('nh-intro'); } catch (e) {}
+    </script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-darkbg-900 dark:text-slate-100 antialiased selection:bg-medical-500 selection:text-white">
+<div id="intro" aria-hidden="true">
+    <button id="intro-skip" type="button">تخطّي</button>
+    <div id="intro-msg" style="font:700 1rem Cairo,sans-serif;color:#9fb8bd;min-height:1.6em">جاري فحص العلامات الحيوية…</div>
+    <svg viewBox="0 0 400 80" style="width:min(86vw,520px);overflow:visible"><path id="intro-line" d="M0 40H400" pathLength="1000" fill="none" stroke="#ff7a7a" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px #ff7a7a)"/></svg>
+    <div id="intro-charge" style="width:min(60vw,260px);height:6px;border-radius:3px;background:#12303a;overflow:hidden;opacity:0;transition:opacity .3s"><i style="display:block;height:100%;width:0;background:#ffb347;transition:width .9s linear"></i></div>
+    <div id="intro-logo" style="font:800 clamp(2.4rem,9vw,4.5rem)/1 'Readex Pro',sans-serif;color:#5ff3e0;text-shadow:0 0 30px rgba(95,243,224,.6);opacity:0;transform:scale(.8);transition:all .6s cubic-bezier(.34,1.56,.64,1)">NurseHub</div>
+    <div id="intro-bpm" dir="ltr" style="font:700 1rem 'Readex Pro',sans-serif;color:#5ff3e0;opacity:0;transition:opacity .4s">0 BPM</div>
+</div>
+<script>
+(function(){
+  const el=document.getElementById('intro');if(!el)return;
+  const html=document.documentElement;
+  if(!html.classList.contains('nh-intro')){el.remove();return;}
+  try{sessionStorage.setItem('nh_intro','1');}catch(e){}
+  const $=id=>document.getElementById(id),msg=$('intro-msg'),line=$('intro-line'),charge=$('intro-charge'),logo=$('intro-logo'),bpm=$('intro-bpm');
+  let done=false;const timers=[];const at=(ms,f)=>timers.push(setTimeout(f,ms));
+  function finish(){
+    if(done)return;done=true;timers.forEach(clearTimeout);
+    if(window.nhScatter)window.nhScatter();
+    el.style.transition='clip-path .9s cubic-bezier(.7,0,.2,1)';el.style.clipPath='circle(0% at 50% 42%)';
+    setTimeout(()=>{html.classList.remove('nh-intro');el.remove();},950);
+  }
+  at(900,()=>{msg.textContent='لا يوجد نبض.. جاري شحن جهاز الصدمات';charge.style.opacity=1;charge.firstElementChild.style.width='100%';});
+  at(1900,()=>{
+    msg.textContent='ابعد! ⚡';el.style.background='#fff';setTimeout(()=>el.style.background='#050f14',140);
+    el.animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-4px)'},{transform:'translate(0,0)'}],{duration:260});
+    charge.style.opacity=0;
+    line.setAttribute('d','M0 40H80L90 40L98 12L108 66L116 40H220L230 40L238 12L248 66L256 40H400');
+    line.setAttribute('stroke','#5ff3e0');line.style.filter='drop-shadow(0 0 8px #5ff3e0)';
+    line.style.strokeDasharray='1000';line.style.animation='vtrace 1.3s linear infinite';
+    logo.style.opacity=1;logo.style.transform='scale(1)';bpm.style.opacity=1;
+    const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);bpm.textContent=Math.round(72*k)+' BPM';if(k<1&&!done)requestAnimationFrame(f);})(t0);
+  });
+  at(3000,()=>{msg.textContent='النبض مستقر ✓ أهلاً بيك في عالم التمريض';});
+  at(3700,finish);
+  at(7000,finish);
+  el.addEventListener('click',finish);
+  addEventListener('keydown',finish,{once:true});
+})();
+</script>
 
     <!-- Top Scroll Progress Bar -->
     <div id="scroll-progress" class="fixed top-0 right-0 h-1 bg-gradient-to-l from-medical-500 via-teal-400 to-sky-500 z-50 transition-all duration-150" style="width: 0%;"></div>
@@ -248,6 +320,14 @@
         <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
             <span class="inline-flex h-2 w-2 rounded-full bg-amber-300 animate-ping"></span>
             <span id="announcement-text"></span>
+        </div>
+    </div>
+
+    <!-- Data load banner (shown only when a sheet fails) -->
+    <div id="load-banner" role="alert" class="hidden bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm font-bold py-3 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 text-center">
+            <span id="load-banner-text"></span>
+            <button type="button" onclick="loadData(true)" class="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">إعادة المحاولة</button>
         </div>
     </div>
 
@@ -282,7 +362,7 @@
                 <!-- Action Buttons + Theme Toggle -->
                 <div class="hidden sm:flex items-center gap-2.5">
                     <!-- Dark / Light Mode Toggle -->
-                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-medical-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-all duration-300 hover:rotate-12 hover:scale-105 active:scale-90" title="تبديل الوضع الليلي / النهاري">
+                    <button onclick="toggleTheme(event)" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-medical-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-all duration-300 hover:rotate-12 hover:scale-105 active:scale-90" title="تبديل الوضع الليلي / النهاري">
                         <i class="fa-solid fa-moon dark:hidden text-base"></i>
                         <i class="fa-solid fa-sun hidden dark:inline text-base"></i>
                     </button>
@@ -299,7 +379,7 @@
 
                 <!-- Mobile Controls -->
                 <div class="flex items-center gap-2 lg:hidden">
-                    <button onclick="toggleTheme()" class="sm:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-transform active:scale-90">
+                    <button onclick="toggleTheme(event)" class="sm:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-transform active:scale-90">
                         <i class="fa-solid fa-moon dark:hidden"></i>
                         <i class="fa-solid fa-sun hidden dark:inline"></i>
                     </button>
@@ -386,11 +466,11 @@
                     <!-- Quick Stats -->
                     <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
                         <div class="p-2 rounded-2xl hover:bg-white/60 dark:hover:bg-slate-800/40 transition-colors">
-                            <div class="text-2xl sm:text-3xl font-black text-medical-700 dark:text-medical-400">+45</div>
+                            <div id="stat-summaries" class="text-2xl sm:text-3xl font-black text-medical-700 dark:text-medical-400">+45</div>
                             <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">ملخص ذكي جاهز</div>
                         </div>
                         <div class="p-2 rounded-2xl hover:bg-white/60 dark:hover:bg-slate-800/40 transition-colors">
-                            <div class="text-2xl sm:text-3xl font-black text-medical-700 dark:text-medical-400">4 فرق</div>
+                            <div id="stat-years" class="text-2xl sm:text-3xl font-black text-medical-700 dark:text-medical-400">4 فرق</div>
                             <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold">مناهج تمريض بني سويف</div>
                         </div>
                         <div class="p-2 rounded-2xl hover:bg-white/60 dark:hover:bg-slate-800/40 transition-colors">
@@ -400,53 +480,19 @@
                     </div>
                 </div>
 
-                <!-- Hero Visual Card -->
+                <!-- Hero Visual: living particle heart -->
                 <div class="lg:col-span-5 reveal visible">
-                    <div class="relative bg-white/90 dark:bg-darkbg-800/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/70 dark:border-slate-700/80 animate-float">
-                        <!-- Floating Badge -->
-                        <div class="absolute -top-4 -left-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black px-4 py-2 rounded-2xl shadow-lg text-sm flex items-center gap-2 rotate-3 hover:rotate-0 transition-transform">
-                            <i class="fa-solid fa-robot"></i>
-                            <span>مدعوم بالـ AI</span>
-                        </div>
-
-                        <div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-700/80">
-                            <div class="w-14 h-14 rounded-2xl bg-medical-100 dark:bg-medical-900/60 text-medical-700 dark:text-medical-300 flex items-center justify-center text-2xl shadow-inner">
-                                <i class="fa-solid fa-user-nurse"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-extrabold text-lg text-slate-800 dark:text-white">خطة مذاكرة سريعة</h3>
-                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">مُصممة خصيصاً لطلاب تمريض بني سويف</p>
-                            </div>
-                        </div>
-
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-3.5 bg-slate-50 dark:bg-slate-900/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all duration-300 hover:scale-[1.02] hover:border-medical-400/50">
-                                <span class="w-8 h-8 rounded-xl bg-medical-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">1</span>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 dark:text-slate-100 text-sm">حدد فرقتك ومادتك</h4>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">تصفح المنهج مقسم بشكل منظم بدل البحث في الرسائل القديمة.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-3.5 bg-slate-50 dark:bg-slate-900/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all duration-300 hover:scale-[1.02] hover:border-medical-400/50">
-                                <span class="w-8 h-8 rounded-xl bg-medical-600 text-white font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">2</span>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 dark:text-slate-100 text-sm">اقرأ الملخص الذكي وشاهد العملي</h4>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">نلخص كتب الكلية المعقدة في نقاط واضحة مع فيديوهات مبسطة.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-3.5 bg-slate-50 dark:bg-slate-900/70 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all duration-300 hover:scale-[1.02] hover:border-medical-400/50">
-                                <span class="w-8 h-8 rounded-xl bg-sky-500 text-white font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">3</span>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 dark:text-slate-100 text-sm">اختبر نفسك واسأل زمايلك</h4>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">حل أسئلة MCQs ولو وقف معاك سؤال ابعته فوراً على تليجرام.</p>
-                                </div>
-                            </li>
-                        </ul>
+                    <div id="heart-stage" class="relative rounded-3xl overflow-hidden shadow-2xl" style="background:radial-gradient(circle at 50% 42%,#0b2a33,#050f14 72%);border:1px solid rgba(95,243,224,.3);height:min(80vw,470px)">
+                        <canvas id="heart-cv" class="absolute inset-0 w-full h-full" style="touch-action:pan-y;cursor:crosshair" aria-label="قلب تفاعلي يتكون من جسيمات"></canvas>
+                        <div dir="ltr" class="absolute top-4 left-5 pointer-events-none"><div id="heart-bpm" style="font:800 2.4rem/1 'Readex Pro',sans-serif;color:#5ff3e0;text-shadow:0 0 16px rgba(95,243,224,.6)">72</div><div class="text-xs font-bold text-slate-400">BPM</div></div>
+                        <div class="absolute bottom-3 inset-x-0 text-center text-xs sm:text-sm font-bold text-slate-300 pointer-events-none">المس القلب.. واضغط عليه لصدمة كهربائية ⚡</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <section id="vitals" class="vitals" aria-label="مؤشرات المنصة"><div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4"><div class="vital" style="--c:#5ff3e0"><div class="vital-label"><i></i>الملخصات</div><div class="vital-num" id="vit-summaries">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.2s"/></svg></div><div class="vital" style="--c:#7dd87f"><div class="vital-label"><i></i>الكتب</div><div class="vital-num" id="vit-books">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.8s"/></svg></div><div class="vital" style="--c:#ffb347"><div class="vital-label"><i></i>الفيديوهات</div><div class="vital-num" id="vit-videos">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.5s"/></svg></div><div class="vital" style="--c:#ff7a7a"><div class="vital-label"><i></i>أسئلة الطلاب</div><div class="vital-num" id="vit-questions">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:4.1s"/></svg></div></div></section>
 
     <!-- Section 1: Academic Years & Subjects Explorer -->
     <section id="years-section" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
@@ -518,6 +564,11 @@
             <p class="text-slate-600 dark:text-slate-400 mt-3">حولنا صفحات الكتب الطويلة لنقاط مركزة، جداول مقارنة، وأهم الأسئلة المتوقعة في الامتحان.</p>
         </div>
 
+        <div class="max-w-md mx-auto mb-6 flex items-center gap-2 bg-white dark:bg-darkbg-800 p-2 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm focus-within:border-medical-500 focus-within:ring-4 focus-within:ring-medical-500/10 transition-all">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>
+            <input type="search" id="summary-search" oninput="renderSummaries(currentCategory)" aria-label="ابحث في الملخصات" placeholder="ابحث في الملخصات بالعنوان أو المادة..." class="bg-transparent border-none focus:outline-none text-sm py-1 px-2 flex-1 text-slate-800 dark:text-slate-100">
+        </div>
+
         <!-- Filter Pills -->
         <div id="summary-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
             <button onclick="filterSummaries('all', this)" class="summary-filter active btn-spring px-5 py-2.5 rounded-xl font-bold text-sm bg-medical-600 text-white shadow-md shadow-medical-600/20">الكل</button>
@@ -561,7 +612,13 @@
             <p class="text-slate-600 dark:text-slate-400 mt-2">أسئلة بنظام امتحانات الكلية و NCLEX مع تصحيح فوري وتفسير للإجابة.</p>
         </div>
 
-        <div class="bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-10 transition-colors">
+        <div id="quiz-card" class="relative overflow-hidden bg-white dark:bg-darkbg-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-10 transition-colors">
+            <div id="flatline" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center text-center gap-4 p-6 text-white" style="background:#050f14">
+                <svg viewBox="0 0 300 40" class="w-64 max-w-full" aria-hidden="true"><path d="M0 20H300" pathLength="1000" fill="none" stroke="#ff7a7a" stroke-width="2.5" style="stroke-dasharray:1000;animation:vtrace 2s linear infinite;filter:drop-shadow(0 0 6px #ff7a7a)"/></svg>
+                <h3 class="text-3xl font-black" style="color:#ff7a7a">فلات لاين!</h3>
+                <p class="text-slate-300">المريض محتاج إنعاش.. اضغط وكمّل وارجّع نبضه.</p>
+                <button type="button" onclick="revive()" class="btn-spring px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold shadow-lg">⚡ إنعاش وكمّل</button>
+            </div>
             <!-- Quiz Header -->
             <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-100 dark:border-slate-700">
                 <div class="flex items-center gap-3">
@@ -580,6 +637,7 @@
 
             <!-- Question Box -->
             <div id="quiz-box">
+                <div class="flex items-center justify-between mb-5"><div id="quiz-lives" class="flex gap-1.5 text-xl" aria-label="محاولات المريض"></div><div id="quiz-streak" class="text-sm font-extrabold text-amber-500"></div></div>
                 <h3 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white mb-6 leading-relaxed"></h3>
                 
                 <div id="options-container" class="space-y-3">
@@ -837,10 +895,16 @@
       let currentYear=1,currentCategory='all',currentQuestionIndex=0,score=0,answered=false,activeSummary=null,readerFontSize=16;
 
       /* Theme Toggle Logic */
-      function toggleTheme() {
+      function toggleTheme(ev) {
         const html = document.documentElement;
-        const isDark = html.classList.toggle('dark');
-        localStorage.setItem('nursehub_theme', isDark ? 'dark' : 'light');
+        const apply = () => { const d = html.classList.toggle('dark'); localStorage.setItem('nursehub_theme', d ? 'dark' : 'light'); };
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+        const r = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
+        const x = r ? r.left + r.width / 2 : innerWidth / 2, y = r ? r.top + r.height / 2 : 0;
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(() => html.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 750, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }));
       }
 
       /* Mouse Spotlight Glow Tracking on Cards */
@@ -850,6 +914,10 @@
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
         card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          card.style.setProperty('--ry', `${((e.clientX - rect.left) / rect.width - .5) * 12}deg`);
+          card.style.setProperty('--rx', `${-((e.clientY - rect.top) / rect.height - .5) * 12}deg`);
+        }
       });
 
       /* Scroll Progress Bar & Scroll-to-Top Button */
@@ -887,6 +955,21 @@
 
       function activeRows(rows){return (rows||[]).filter(x=>x.is_active===true||String(x.is_active).toLowerCase()==='true'||x.is_active===1||String(x.is_active)==='1'||x.is_active==='');}
       function setting(key,fallback=''){return DB.SiteSettings[key]!==undefined && DB.SiteSettings[key]!=='' ? DB.SiteSettings[key] : fallback;}
+      function cleanUrl(v){const t=String(v??'').trim();if(!t)return '';try{const u=new URL(t,location.href);return ['http:','https:','mailto:','tel:'].includes(u.protocol)?t:'';}catch(e){return '';}}
+      function safeUrl(v){return safe(cleanUrl(v));}
+      function sanitizeHtml(html){
+        const tpl=document.createElement('template');tpl.innerHTML=String(html??'');
+        tpl.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,base').forEach(n=>n.remove());
+        tpl.content.querySelectorAll('*').forEach(el=>{
+          [...el.attributes].forEach(a=>{
+            const n=a.name.toLowerCase(),v=a.value.trim().toLowerCase();
+            if(n.startsWith('on')||n==='srcdoc'||((n==='href'||n==='src'||n==='xlink:href')&&(v.startsWith('javascript:')||v.startsWith('data:')||v.startsWith('vbscript:'))))el.removeAttribute(a.name);
+          });
+          if(el.tagName==='A'){el.setAttribute('target','_blank');el.setAttribute('rel','noopener noreferrer');}
+        });
+        return tpl.innerHTML;
+      }
+      function countFor(rows,sub){const n=String(sub.subject_name||'');return activeRows(rows).filter(r=>String(r.subject_name||r.category||r.tag||'')===n).length;}
       function safe(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
 
       function applySiteSettings() {
@@ -926,16 +1009,88 @@
         document.querySelectorAll('a[href="https://t.me"]').forEach(a => a.href = setting('telegram_url', 'https://t.me'));
       }
 
+
+      /* ---------- تحميل البيانات من الشيت ---------- */
+      let quizReady=false,lives=3,streak=0;
+      function renderLives(){
+        const el=document.getElementById('quiz-lives'),st=document.getElementById('quiz-streak');
+        if(el)el.innerHTML=[0,1,2].map(i=>`<i class="fa-solid fa-heart ${i<lives?'text-rose-500':'text-slate-300 dark:text-slate-600'}"></i>`).join('');
+        if(st)st.textContent=streak>=2?'🔥 سلسلة '+streak:'';
+      }
+      function shakeQuiz(){const c=document.getElementById('quiz-card');if(!c)return;c.classList.remove('quiz-shake');void c.offsetWidth;c.classList.add('quiz-shake');setTimeout(()=>c.classList.remove('quiz-shake'),600);}
+      function showFlatline(){document.getElementById('flatline')?.classList.remove('hidden');}
+      function revive(){lives=3;document.getElementById('flatline')?.classList.add('hidden');renderLives();burst();}
+      function burst(){
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70';
+        const w=c.width=innerWidth,h=c.height=innerHeight,x=c.getContext('2d');if(!x)return;document.body.appendChild(c);
+        const cols=['#5ff3e0','#ffb347','#ff7a7a','#7dd87f','#ffffff'];
+        const ps=Array.from({length:150},()=>({x:w/2,y:h*.62,vx:(Math.random()-.5)*20,vy:-Math.random()*19-6,r:Math.random()*5+3,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+        let t=0;(function f(){t++;x.clearRect(0,0,w,h);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});t<110?requestAnimationFrame(f):c.remove();})();
+      }
+      function skeleton(n,h){return Array.from({length:n},()=>`<div class="animate-pulse rounded-3xl bg-slate-200/70 dark:bg-slate-800/70 ${h}"></div>`).join('');}
+      function renderAll(){
+        renderLives();
+        applySiteSettings();
+        selectYear(currentYear);
+        filterBooks();
+        renderSummaries(currentCategory);
+        renderVideos();renderCommunity();
+        if(!quizReady||(currentQuestionIndex===0&&!answered)){loadQuestion();quizReady=true;}
+        updateStats();
+      }
+      function updateStats(){
+        const n=activeRows(DB.Summaries).length,sm=document.getElementById('stat-summaries');if(sm&&n)sm.textContent='+'+n;
+        const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+        put('vit-summaries',n);put('vit-books',activeRows(DB.Books).length);put('vit-videos',activeRows(DB.Videos).length);
+        put('vit-questions',(DB.CommunityQuestions||[]).filter(q=>['approved','published','مقبول','منشور'].includes(String(q.status||'').toLowerCase())).length);
+        const y=new Set(activeRows(DB.AcademicSubjects).map(x=>Number(x.year)).filter(Boolean)).size,st=document.getElementById('stat-years');if(st&&y)st.textContent=y+' فرق';
+      }
+      function setStamp(note){
+        const stamp=document.getElementById('data-updated');if(!stamp)return;
+        stamp.textContent='آخر تحديث للبيانات: '+new Date().toLocaleString('ar-EG')+(note?' ('+note+')':'')+' ';
+        const b=document.createElement('button');b.type='button';b.className='underline font-bold';b.textContent='تحديث';b.onclick=()=>loadData(true);stamp.appendChild(b);
+      }
+      function setBanner(msg){
+        const bar=document.getElementById('load-banner'),t=document.getElementById('load-banner-text');if(!bar||!t)return;
+        if(msg){t.textContent=msg;bar.classList.remove('hidden');}else bar.classList.add('hidden');
+      }
+      async function loadData(force){
+        const hasData=Object.keys(DB).some(k=>k!=='SiteSettings'&&DB[k].length);
+        let showedCache=false;
+        if(!force){
+          const cached=NurseHubAPI.getCached&&NurseHubAPI.getCached();
+          if(cached){Object.assign(DB,cached);renderAll();showedCache=true;}
+          else{
+            document.getElementById('subjects-container').innerHTML=skeleton(3,'h-56');
+            document.getElementById('books-grid').innerHTML=skeleton(4,'h-72');
+            document.getElementById('summaries-grid').innerHTML=skeleton(3,'h-52');
+          }
+        }else showToast('جاري تحديث البيانات من الشيت...','info');
+        try{
+          const data=force?await NurseHubAPI.refresh():await NurseHubAPI.getAllData();
+          Object.assign(DB,data);renderAll();
+          const failed=Object.keys(NurseHubAPI.lastErrors||{});
+          if(failed.length){
+            setBanner('تعذر تحميل: '+failed.join('، ')+'. نعرض آخر نسخة محفوظة إن وُجدت. تأكد أن هذه الأوراق منشورة (Publish to web).');
+            setStamp('بعض الأوراق من نسخة قديمة');
+          }else{setBanner('');setStamp('');if(force)showToast('تم تحديث البيانات','success');}
+        }catch(e){
+          console.error(e);
+          setBanner('تعذر تحميل بيانات الشيت. تأكد من نشر الشيت (Publish to web) وأن الإنترنت شغال.');
+          if(!showedCache&&!hasData)renderAll();
+        }
+      }
+      document.addEventListener('click',e=>{
+        const f=e.target.closest('[data-filter-subject]');if(f){filterSummaries(f.dataset.filterSubject);return;}
+        const m=e.target.closest('[data-summary-id]');if(m)openSummaryModal(m.dataset.summaryId);
+      });
+
       document.addEventListener('DOMContentLoaded',async()=>{
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         document.getElementById('mobile-menu-btn')?.addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
-        try{
-          const data=await NurseHubAPI.getAllData();Object.assign(DB,data);
-          applySiteSettings();
-          selectYear(1);renderBooks(activeRows(DB.Books));renderSummaries('all');renderVideos();renderCommunity();loadQuestion();
-          const stamp=document.getElementById('data-updated');if(stamp)stamp.textContent='آخر تحديث للبيانات: '+new Date().toLocaleString('ar-EG');
-        }catch(e){console.error(e);showToast('تعذر تحميل بيانات الشيت. تأكد من مشاركة الشيت كـ «أي شخص لديه الرابط: مشاهد» ثم حدّث الصفحة.','error');}
+        loadData();
       });
 
       function selectYear(year){
@@ -961,19 +1116,19 @@
                   <i class="fa-solid ${safe(sub.icon||'fa-book')}"></i>
                 </div>
                 <div class="flex gap-2 text-xs font-bold">
-                  <span class="bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg">${safe(sub.summaries_count||0)} ملخصات</span>
-                  <span class="bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 px-2.5 py-1 rounded-lg">${safe(sub.videos_count||0)} فيديو</span>
+                  <span class="bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg">${safe(sub.summaries_count!==''&&sub.summaries_count!=null?sub.summaries_count:countFor(DB.Summaries,sub))} ملخصات</span>
+                  <span class="bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 px-2.5 py-1 rounded-lg">${safe(sub.videos_count!==''&&sub.videos_count!=null?sub.videos_count:countFor(DB.Videos,sub))} فيديو</span>
                 </div>
               </div>
               <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-2 group-hover:text-medical-600 dark:group-hover:text-medical-400 transition-colors">${safe(sub.subject_name)}</h3>
               <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">${safe(sub.description)}</p>
             </div>
             <div class="relative z-10 pt-4 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-2">
-              <a href="#summaries-section" onclick="filterSummaries('${safe(sub.subject_name)}')" class="text-sm font-bold text-medical-600 dark:text-medical-400 hover:underline flex items-center gap-1 group/link">
+              <a href="#summaries-section" data-filter-subject="${safe(sub.subject_name)}" class="text-sm font-bold text-medical-600 dark:text-medical-400 hover:underline flex items-center gap-1 group/link">
                 <span>تصفح الملخصات</span>
                 <span class="group-hover/link:-translate-x-1 transition-transform">←</span>
               </a>
-              <a href="${safe(sub.telegram_url||setting('telegram_url','https://t.me'))}" target="_blank" rel="noopener" class="text-xs font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-900 px-3 py-1.5 rounded-lg transition-colors">نقاش المادة</a>
+              <a href="${safeUrl(sub.telegram_url||setting('telegram_url','https://t.me'))||'https://t.me'}" target="_blank" rel="noopener" class="text-xs font-bold bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-900 px-3 py-1.5 rounded-lg transition-colors">نقاش المادة</a>
             </div>
           </div>`).join(''):'<p class="col-span-full text-center text-slate-500 dark:text-slate-400 py-8">لا توجد مواد مضافة لهذه الفرقة حتى الآن.</p>';
       }
@@ -991,7 +1146,7 @@
               <div class="flex gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4"><span>${safe(b.pages||'')}</span><span>${safe(b.size||'')}</span></div>
             </div>
             <div class="relative z-10">
-              ${b.file_url?`<a href="${safe(b.file_url)}" target="_blank" rel="noopener" class="btn-spring block w-full py-2.5 rounded-xl bg-slate-900 dark:bg-medical-600 hover:bg-medical-600 dark:hover:bg-medical-500 text-white font-bold text-sm text-center shadow-sm">تحميل الكتاب PDF</a>`:'<span class="block text-center text-xs text-slate-400 py-2">رابط التحميل سيُضاف قريباً</span>'}
+              ${cleanUrl(b.file_url)?`<a href="${safeUrl(b.file_url)}" target="_blank" rel="noopener" class="btn-spring block w-full py-2.5 rounded-xl bg-slate-900 dark:bg-medical-600 hover:bg-medical-600 dark:hover:bg-medical-500 text-white font-bold text-sm text-center shadow-sm">تحميل الكتاب PDF</a>`:'<span class="block text-center text-xs text-slate-400 py-2">رابط التحميل سيُضاف قريباً</span>'}
             </div>
           </div>`).join(''):'<div class="col-span-full text-center py-8 text-slate-500 dark:text-slate-400 font-bold">لا توجد كتب متاحة حالياً.</div>';
       }
@@ -1000,7 +1155,9 @@
 
       function renderSummaries(category='all'){
         currentCategory=category;let rows=activeRows(DB.Summaries);
-        if(category!=='all')rows=rows.filter(s=>String(s.category)===category||String(s.tag)===category||String(s.category)===category.toLowerCase()||String(s.title).includes(category));
+        if(category!=='all')rows=rows.filter(s=>String(s.category)===category||String(s.tag)===category||String(s.subject_name)===category||String(s.category)===category.toLowerCase()||String(s.title).includes(category));
+        const sq=(document.getElementById('summary-search')?.value||'').trim().toLowerCase();
+        if(sq)rows=rows.filter(s=>[s.title,s.tag,s.category,s.subject_name,s.author].some(v=>String(v??'').toLowerCase().includes(sq)));
         const grid=document.getElementById('summaries-grid');
         grid.innerHTML=rows.length?rows.map((s, i)=>`
           <div style="animation-delay: ${i * 75}ms" class="stagger-item bg-white dark:bg-darkbg-800 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-700/80 shadow-sm card-hover flex flex-col justify-between group">
@@ -1010,29 +1167,29 @@
               <div class="text-xs text-slate-500 dark:text-slate-400 mb-4">${safe(s.read_time||'')} ${s.author?' • '+safe(s.author):''}</div>
             </div>
             <div class="relative z-10 flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-700/80">
-              <button onclick="openSummaryModal('${safe(s.id)}')" class="btn-spring flex-1 py-2.5 px-4 rounded-xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-sm shadow-sm">قراءة الملخص</button>
-              ${s.pdf_url?`<a href="${safe(s.pdf_url)}" target="_blank" rel="noopener" class="btn-spring p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-600" title="تحميل PDF"><i class="fa-solid fa-download"></i></a>`:''}
+              <button data-summary-id="${safe(s.id||s.title)}" class="btn-spring flex-1 py-2.5 px-4 rounded-xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-sm shadow-sm">قراءة الملخص</button>
+              ${cleanUrl(s.pdf_url)?`<a href="${safeUrl(s.pdf_url)}" target="_blank" rel="noopener" class="btn-spring p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-600" title="تحميل PDF"><i class="fa-solid fa-download"></i></a>`:''}
             </div>
           </div>`).join(''):'<div class="col-span-full text-center py-8 text-slate-500 dark:text-slate-400">لا توجد ملخصات في هذا القسم حالياً.</div>';
       }
 
       function filterSummaries(cat, btn){
+        document.querySelectorAll('.summary-filter').forEach(b => {
+          b.className = 'summary-filter btn-spring px-5 py-2.5 rounded-xl font-bold text-sm bg-white dark:bg-darkbg-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-medical-500';
+        });
         if (btn) {
-          document.querySelectorAll('.summary-filter').forEach(b => {
-            b.className = 'summary-filter btn-spring px-5 py-2.5 rounded-xl font-bold text-sm bg-white dark:bg-darkbg-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-medical-500';
-          });
           btn.className = 'summary-filter active btn-spring px-5 py-2.5 rounded-xl font-bold text-sm bg-medical-600 text-white shadow-md shadow-medical-600/20';
         }
         renderSummaries(cat);
       }
 
       function openSummaryModal(id){
-        const s=activeRows(DB.Summaries).find(x=>String(x.id)===String(id));if(!s)return;activeSummary=s;
+        const s=activeRows(DB.Summaries).find(x=>String(x.id||x.title)===String(id));if(!s)return;activeSummary=s;
         document.getElementById('modal-summary-tag').innerText=s.tag||s.category||'ملخص';
         document.getElementById('modal-summary-title').innerText=s.title||'';
-        document.getElementById('modal-summary-body').innerHTML=s.content_html||'<p>لا يوجد محتوى نصي لهذا الملخص.</p>';
+        document.getElementById('modal-summary-body').innerHTML=s.content_html?sanitizeHtml(s.content_html):'<p>لا يوجد محتوى نصي لهذا الملخص.</p>';
         const pdf=document.querySelector('#summary-modal .p-4 button');
-        if(pdf)pdf.onclick=()=>s.pdf_url?window.open(s.pdf_url,'_blank'):showToast('لم تتم إضافة رابط PDF بعد.','info');
+        if(pdf)pdf.onclick=()=>cleanUrl(s.pdf_url)?window.open(cleanUrl(s.pdf_url),'_blank','noopener'):showToast('لم تتم إضافة رابط PDF بعد.','info');
         openModal('summary-modal');
       }
 
@@ -1042,7 +1199,7 @@
         host.innerHTML=rows.length?rows.map((v, i)=>`
           <div style="animation-delay: ${i * 85}ms" class="stagger-item bg-slate-800/80 border border-slate-700 rounded-3xl overflow-hidden card-hover group">
             <div class="relative h-48 bg-gradient-to-br from-medical-700 to-slate-800 flex items-center justify-center overflow-hidden">
-              ${v.thumbnail_url?`<img src="${safe(v.thumbnail_url)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
+              ${cleanUrl(v.thumbnail_url)?`<img src="${safeUrl(v.thumbnail_url)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="">`:'<i class="fa-solid fa-circle-play text-6xl text-white/30 group-hover:scale-110 transition-transform"></i>'}
               <button onclick="openVideoModal(${JSON.stringify(String(v.title||''))},${JSON.stringify(String(v.description||''))},${JSON.stringify(String(v.video_url||''))})" class="relative z-10 w-16 h-16 rounded-full bg-medical-500 hover:bg-medical-400 text-white flex items-center justify-center shadow-xl transition-transform group-hover:scale-110 active:scale-95">
                 <i class="fa-solid fa-play text-xl mr-0.5"></i>
               </button>
@@ -1059,7 +1216,7 @@
       function openVideoModal(title,desc,url=''){
         document.getElementById('modal-video-title').innerText=title;
         const box=document.querySelector('#video-modal .aspect-video');
-        box.innerHTML=url?`<iframe class="w-full h-full" src="${safe(toEmbedUrl(url))}" title="${safe(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:`<div class="p-8 text-center text-slate-300">${safe(desc)}<p class="mt-3 text-xs text-slate-400">لم تتم إضافة رابط تشغيل للفيديو.</p></div>`;
+        box.innerHTML=cleanUrl(toEmbedUrl(url))?`<iframe class="w-full h-full" src="${safeUrl(toEmbedUrl(url))}" title="${safe(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:`<div class="p-8 text-center text-slate-300">${safe(desc)}<p class="mt-3 text-xs text-slate-400">لم تتم إضافة رابط تشغيل للفيديو.</p></div>`;
         openModal('video-modal');
       }
 
@@ -1079,7 +1236,7 @@
       function selectOption(i){
         const rows=activeRows(DB.QuizQuestions),q=rows[currentQuestionIndex];if(answered||!q)return;answered=true;
         const correct=Number(q.correct_option_index);
-        if(i===correct){score++;document.getElementById('quiz-score').innerText=score;}
+        if(i===correct){score++;streak++;document.getElementById('quiz-score').innerText=score;if(streak%3===0){burst();showToast('🔥 سلسلة '+streak+' إجابات صحيحة!');}}else{streak=0;lives--;shakeQuiz();if(lives<=0)setTimeout(showFlatline,900);}renderLives();
         q._options.forEach((_,idx)=>{
           const b=document.getElementById(`opt-btn-${idx}`);b.disabled=true;
           if(idx===correct){
@@ -1095,8 +1252,8 @@
         document.getElementById('next-question-btn').classList.remove('hidden');
       }
 
-      function nextQuestion(){const rows=activeRows(DB.QuizQuestions);currentQuestionIndex++;if(currentQuestionIndex<rows.length){answered=false;loadQuestion();}else{document.getElementById('quiz-box').classList.add('hidden');document.getElementById('quiz-result').classList.remove('hidden');document.getElementById('final-score-text').innerText=`حصلت على ${score} من ${rows.length} إجابات صحيحة!`;}}
-      function restartQuiz(){currentQuestionIndex=0;score=0;answered=false;document.getElementById('quiz-score').innerText='0';document.getElementById('quiz-result').classList.add('hidden');document.getElementById('quiz-box').classList.remove('hidden');loadQuestion();}
+      function nextQuestion(){const rows=activeRows(DB.QuizQuestions);currentQuestionIndex++;if(currentQuestionIndex<rows.length){answered=false;loadQuestion();}else{document.getElementById('quiz-box').classList.add('hidden');document.getElementById('quiz-result').classList.remove('hidden');if(score*2>=rows.length)burst();document.getElementById('final-score-text').innerText=`حصلت على ${score} من ${rows.length} إجابات صحيحة!`;}}
+      function restartQuiz(){lives=3;streak=0;renderLives();currentQuestionIndex=0;score=0;answered=false;document.getElementById('quiz-score').innerText='0';document.getElementById('quiz-result').classList.add('hidden');document.getElementById('quiz-box').classList.remove('hidden');loadQuestion();}
 
       function renderCommunity(){
         const feed=document.getElementById('questions-feed');if(!feed)return;
@@ -1124,5 +1281,74 @@
       function handleContributeSubmit(e){e.preventDefault();showToast('الموقع مرتبط بالشيت للقراءة فقط. أرسل المساهمة للإدارة لإضافتها إلى Google Sheets.','info');closeModal('contribute-modal');}
       function showToast(message,type='success'){const c=document.getElementById('toast-container'),t=document.createElement('div');t.className='bg-slate-800 dark:bg-slate-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-bold border border-medical-500/30 transition-all duration-300 transform translate-y-2 opacity-0';t.textContent=message;c.appendChild(t);requestAnimationFrame(()=>{t.classList.remove('translate-y-2','opacity-0');});setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(8px)';setTimeout(()=>t.remove(),300);},4200);}
     </script>
+<script>
+(function(){
+  const cv=document.getElementById('heart-cv');if(!cv)return;
+  const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,out=document.getElementById('heart-bpm');
+  let W=0,H=0,dpr=1,P=[],shocks=[],ecg=[],bpm=72,target=72,phase=0,flash=0,visible=true,last=performance.now(),acc=0;
+  const mouse={x:-999,y:-999};
+  const beatAt=ph=>Math.exp(-((ph-.06)**2)/.0016)+.6*Math.exp(-((ph-.27)**2)/.0025);
+  function resize(){
+    const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!P.length){
+      const N=W<420?1100:1800;
+      while(P.length<N){
+        const x=Math.random()*3-1.5,y=Math.random()*3-1.5;
+        if(Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0){
+          const q=Math.random();
+          P.push({hx:x,hy:-y,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,s:Math.random()*1.5+.7,c:q<.72?172:q<.9?38:355});
+        }
+      }
+    }
+    ecg=[];
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible&&!reduce)return;
+    const dt=Math.min(.05,(now-last)/1000),f=dt*60;last=now;
+    target+=(72-target)*dt*.5;bpm+=(target-bpm)*dt*1.2;
+    phase+=dt*bpm/60;if(phase>=1)phase-=1;
+    const b=beatAt(phase),sc=1+.09*b,unit=Math.min(W,H)*.3,cx=W/2,cy=H*.43;
+    acc+=dt;if(acc>.15){acc=0;if(out)out.textContent=Math.round(bpm);}
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,unit*1.5);
+    g.addColorStop(0,`rgba(255,90,110,${.10+.22*b})`);g.addColorStop(1,'rgba(255,90,110,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    shocks.forEach(s=>s.r+=dt*520);shocks=shocks.filter(s=>s.r<Math.max(W,H));
+    ctx.globalCompositeOperation='lighter';
+    for(const p of P){
+      const tx=cx+p.hx*unit*sc,ty=cy+(p.hy+.1)*unit*sc;
+      p.vx+=(tx-p.x)*.06*f;p.vy+=(ty-p.y)*.06*f;
+      const mx=p.x-mouse.x,my=p.y-mouse.y,md=Math.hypot(mx,my);
+      if(md<90){const k=(1-md/90)*6*f/(md||1);p.vx+=mx*k;p.vy+=my*k;}
+      for(const s of shocks){
+        const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy),e=Math.abs(d-s.r);
+        if(e<45){const k=(1-e/45)*9*f/(d||1);p.vx+=dx*k;p.vy+=dy*k;}
+      }
+      const dmp=Math.pow(.86,f);p.vx*=dmp;p.vy*=dmp;p.x+=p.vx*f;p.y+=p.vy*f;
+      const sp=Math.min(1,Math.hypot(p.vx,p.vy)/6);
+      ctx.fillStyle=`hsla(${p.c},95%,${58+sp*25}%,${.55+.4*sp+.15*b})`;
+      ctx.fillRect(p.x,p.y,p.s,p.s);
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(flash>0){ctx.fillStyle=`rgba(255,255,255,${flash*.35})`;ctx.fillRect(0,0,W,H);flash=Math.max(0,flash-dt*3);}
+    const by=H*.86;ecg.push(-b*H*.07);if(ecg.length>W/2)ecg.shift();
+    ctx.beginPath();ecg.forEach((v,i)=>i?ctx.lineTo(i*2,by+v):ctx.moveTo(0,by+v));
+    ctx.strokeStyle='#5ff3e0';ctx.lineWidth=2;ctx.shadowColor='#5ff3e0';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+  }
+  function pos(e){const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;}
+  cv.addEventListener('pointermove',pos);
+  cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
+  cv.addEventListener('pointerdown',e=>{pos(e);shocks.push({r:0});target=bpm=150;flash=1;if(navigator.vibrate)navigator.vibrate(40);});
+  new IntersectionObserver(en=>{visible=en[0].isIntersecting;}).observe(cv);
+  addEventListener('resize',resize);resize();
+  if(reduce){P.forEach(p=>{p.x=cx0(p,'x');p.y=cx0(p,'y');});}
+  function cx0(p,a){const unit=Math.min(W,H)*.3;return a==='x'?W/2+p.hx*unit:H*.43+(p.hy+.1)*unit;}
+  window.nhScatter=()=>P.forEach(p=>{p.x=Math.random()*W;p.y=Math.random()*H;p.vx=p.vy=0;});
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
