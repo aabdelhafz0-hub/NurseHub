@@ -1,0 +1,29 @@
+/* NurseHub — نظام السكرول التمريضي (إضافة مستقلة، بادئة nhs-) */
+#nhs-iv,#nhs-mon,#nhs-toast{--nhs-c:#5ff3e0;pointer-events:none;font-family:Cairo,sans-serif}
+#nhs-iv{position:fixed;right:8px;top:96px;bottom:130px;width:30px;z-index:35;display:flex;flex-direction:column;align-items:center;direction:ltr}
+#nhs-iv svg{width:30px;height:44px;flex:none;overflow:visible;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+#nhs-bag-liq{fill:var(--nhs-c);opacity:.85;transition:fill .5s}
+.nhs-bag-line{fill:rgba(255,255,255,.12);stroke:var(--nhs-c);stroke-width:1.4;transition:stroke .5s}
+#nhs-drop{fill:var(--nhs-c);animation:nhsDrop 1.6s ease-in infinite;transform-box:fill-box}
+@keyframes nhsDrop{0%{transform:translateY(-2px);opacity:0}15%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+#nhs-tube{position:relative;flex:1;width:4px;margin-top:-1px;border-radius:4px;background:rgba(127,127,127,.28);overflow:hidden}
+#nhs-fill{position:absolute;inset:0 0 auto 0;height:0;background:linear-gradient(var(--nhs-c),rgba(255,255,255,.85));box-shadow:0 0 10px var(--nhs-c);transition:background .5s}
+#nhs-mon{position:fixed;left:12px;top:104px;width:176px;z-index:35;display:none;border-radius:14px;overflow:hidden;background:rgba(5,15,20,.88);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--nhs-c) 45%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px color-mix(in srgb,var(--nhs-c) 25%,transparent);color:#e8fffb;direction:rtl;transition:border-color .5s,box-shadow .5s}
+#nhs-mon .nhs-mh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--nhs-c) 16%,transparent);border-bottom:1px solid color-mix(in srgb,var(--nhs-c) 30%,transparent)}
+#nhs-mon .nhs-mh i{width:7px;height:7px;border-radius:50%;background:var(--nhs-c);animation:nhsBlink 1s infinite}
+@keyframes nhsBlink{50%{opacity:.2}}
+#nhs-mon.nhs-flash .nhs-mh{animation:nhsFlash .9s}
+@keyframes nhsFlash{0%,60%{background:color-mix(in srgb,var(--nhs-c) 55%,transparent)}}
+#nhs-ecg{display:block;width:100%;height:56px;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 14px}
+.nhs-g{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.06)}
+.nhs-g div{background:rgba(5,15,20,.9);padding:5px 9px;direction:ltr;text-align:left}
+.nhs-g small{display:block;font-size:9px;opacity:.65;letter-spacing:.08em}
+.nhs-g b{font:700 18px/1.1 ui-monospace,Menlo,monospace;color:var(--nhs-c);transition:color .5s}
+.nhs-g em{font-style:normal;font-size:9px;opacity:.6;margin-inline-start:2px}
+#nhs-mon.nhs-min #nhs-ecg,#nhs-mon.nhs-min .nhs-g{display:none}
+#nhs-toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,24px);opacity:0;padding:10px 20px;border-radius:999px;font-weight:800;font-size:14px;color:#04201c;background:var(--nhs-c);box-shadow:0 8px 28px color-mix(in srgb,var(--nhs-c) 55%,transparent);transition:.5s cubic-bezier(.22,1,.36,1)}
+#nhs-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1100px){#nhs-mon{display:block}#nhs-mon .nhs-mh{pointer-events:auto;cursor:pointer}}
+@media (max-width:640px){#nhs-iv{right:2px;width:6px}#nhs-iv svg{display:none}#nhs-tube{width:3px}}
+@media (prefers-reduced-motion:reduce){#nhs-drop,#nhs-mon .nhs-mh i{animation:none}#nhs-toast{transition:none}}
+@media print{#nhs-iv,#nhs-mon,#nhs-toast{display:none!important}}
