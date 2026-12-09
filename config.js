@@ -1,6 +1,6 @@
 // NurseHub — الاتصال بملف Google Sheets المنشور بصيغة CSV
 window.NURSEHUB_CONFIG = {
-  publishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pubhtml",
+  publishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub",
 
   // رقم ملف الشيت (من رابطه بين /d/ و /edit). بيخلّي الموقع يقرأ كل ورقة بالاسم حتى لو الـ gid فاضي،
   // بشرط مشاركة الملف: Anyone with the link — Viewer.
@@ -9,13 +9,13 @@ window.NURSEHUB_CONFIG = {
   // الطريقة الأضمن: رقم gid لكل ورقة (موجود في رابط الشيت بعد gid=).
   // اتركه فاضي "" لأي ورقة ما عرفتش الـ gid بتاعها، وهيجرّب القارئ اسم الورقة تلقائيًا.
   sheetGids: {
-    AcademicSubjects: "",
-    Books: "",
-    Summaries: "",
-    QuizQuestions: "",
-    Videos: "",
+    AcademicSubjects: "517028391",
+    Books: "1134502325",
+    Summaries: "939048699",
+    QuizQuestions: "723491376",
+    Videos: "2085881065",
     SiteSettings: "1012671871",
-    CommunityQuestions: ""
+    CommunityQuestions: "519602177"
   },
 
   // (اختياري) رابط CSV كامل لورقة معينة، وله الأولوية على sheetGids
