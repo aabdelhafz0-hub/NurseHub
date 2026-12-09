@@ -1,6 +1,6 @@
 // NurseHub — الاتصال بملف Google Sheets المنشور بصيغة CSV
 window.NURSEHUB_CONFIG = {
-  publishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub",
+  publishedUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pubhtml",
 
   // رقم ملف الشيت (من رابطه بين /d/ و /edit). بيخلّي الموقع يقرأ كل ورقة بالاسم حتى لو الـ gid فاضي،
   // بشرط مشاركة الملف: Anyone with the link — Viewer.
