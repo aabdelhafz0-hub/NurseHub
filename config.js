@@ -19,6 +19,12 @@ window.NURSEHUB_CONFIG = {
     SiteSettings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQI8uT1pJxXCrodWGLdEIayKCZLW6O_X6ot5D9pEuUCPI4NZTA40HO_gYXTEKzM78Jc7JQY4g9I-2t-/pub?gid=1012671871&single=true&output=csv"
   },
 
+  // (اختياري) أوراق التحديات: حالة اليوم وOSCE. اتركها "" وهيستخدم الموقع المحتوى المدمج.
+  extraGids: {
+    DailyCases: "",
+    OSCEStations: ""
+  },
+
   sheetNames: [
     "AcademicSubjects",
     "Books",
