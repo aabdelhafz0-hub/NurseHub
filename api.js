@@ -15,7 +15,7 @@
   const SPREADSHEET_ID = String(cfg.spreadsheetId || "").trim();
   const REQUIRED = {
     AcademicSubjects: "subject_name", Books: "title", Summaries: "title", QuizQuestions: "question",
-    Videos: "title", SiteSettings: "setting_key", CommunityQuestions: "question_text"
+    Videos: "title", SiteSettings: ["setting_key", "key"], CommunityQuestions: "question_text"
   };
 
   function stamp(url) { url.searchParams.set("_", String(Date.now())); return url.toString(); }
@@ -25,25 +25,25 @@
     const direct = String((cfg.sheetUrls || {})[sheet] || "").trim();
     const gid = String((cfg.sheetGids || {})[sheet] || "").trim();
 
-    if (direct) list.push(stamp(new URL(direct)));
+    if (direct) list.push({ url: stamp(new URL(direct)), trusted: true });
 
     if (PUBLISHED_URL && gid) {
       const u = new URL(PUBLISHED_URL);
       u.searchParams.set("output", "csv"); u.searchParams.set("gid", gid); u.searchParams.set("single", "true");
-      list.push(stamp(u));
+      list.push({ url: stamp(u), trusted: true });
     }
     // قراءة بالاسم عبر gviz (محتاجة الشيت يكون Anyone with the link: Viewer)
     if (SPREADSHEET_ID) {
       const g = new URL("https://docs.google.com/spreadsheets/d/" + SPREADSHEET_ID + "/gviz/tq");
       g.searchParams.set("tqx", "out:csv");
       if (gid) g.searchParams.set("gid", gid); else g.searchParams.set("sheet", sheet);
-      list.push(stamp(g));
+      list.push({ url: stamp(g), trusted: !!gid });
     }
     // آخر محاولة: الاسم على الرابط المنشور (أحيانًا بيرجّع أول ورقة، فبنتحقق من الأعمدة)
     if (PUBLISHED_URL && !gid) {
       const u = new URL(PUBLISHED_URL);
       u.searchParams.set("output", "csv"); u.searchParams.set("sheet", sheet);
-      list.push(stamp(u));
+      list.push({ url: stamp(u), trusted: false });
     }
     if (!list.length) throw new Error("لم يتم ضبط رابط Google Sheets المنشور في config.js");
     return list;
@@ -130,12 +130,13 @@
 
     const need = REQUIRED[name];
     let lastErr = null, data = null;
-    for (const url of csvUrls(name)) {
+    for (const item of csvUrls(name)) {
       try {
-        const raw = await fetchText(name, url);
+        const raw = await fetchText(name, item.url);
         const parsed = toObjects(parseCSV(raw));
         // لو الرابط رجّع ورقة غلط (غالبًا أول ورقة) نرفضها بدل ما نعرض بيانات خاطئة
-        if (need && parsed.headers.length && !parsed.headers.includes(need)) {
+        const okHeader = !need || [].concat(need).some(h => parsed.headers.includes(h));
+        if (!item.trusted && parsed.headers.length && !okHeader) {
           throw new Error("الرابط رجّع ورقة غير ورقة " + name + ". اضبط رقم gid الخاص بها في config.js");
         }
         data = parsed.data; break;
