@@ -1,0 +1,27 @@
+/* NurseHub — المصباح + بطاقة الممرض/ة (إضافة مستقلة، بادئة nhx-) */
+#nhx-lamp{position:fixed;inset:0;z-index:44;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle var(--r,230px) at var(--x,50%) var(--y,50%),rgba(255,196,110,.13) 0,rgba(255,196,110,.04) 28%,rgba(2,5,8,0) 46%,rgba(2,5,8,.80) 100%)}
+html.dark.nhx-lamp-on #nhx-lamp{opacity:1}
+#nhx-dock{position:fixed;left:16px;bottom:128px;z-index:46;display:flex;flex-direction:column;gap:8px;font-family:Cairo,sans-serif}
+.nhx-fb{display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;font-weight:800;font-size:.82rem;cursor:pointer;
+  color:#e8fffb;background:rgba(5,15,20,.88);border:1px solid rgba(95,243,224,.45);backdrop-filter:blur(8px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nhx-fb:hover{transform:translateY(-2px)}.nhx-fb:active{transform:scale(.95)}
+.nhx-fb[aria-pressed="true"]{color:#2a1700;background:#ffc46e;border-color:#ffc46e;box-shadow:0 0 22px rgba(255,196,110,.55)}
+html:not(.dark) #nhx-lampbtn{display:none}
+#nhx-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,12,.82);backdrop-filter:blur(6px);font-family:Cairo,sans-serif;direction:rtl}
+#nhx-modal.on{display:flex}
+.nhx-box{width:min(440px,100%);max-height:94vh;overflow:auto;border-radius:20px;padding:20px;color:#e8fffb;background:#071217;border:1px solid rgba(95,243,224,.35);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.nhx-box h3{font:800 1.3rem 'Readex Pro',Cairo,sans-serif;color:#5ff3e0;margin-bottom:.2rem}
+.nhx-box p{color:#9fb8bd;font-size:.85rem;margin-bottom:1rem}
+.nhx-box label{display:block;font-weight:700;font-size:.8rem;color:#9fb8bd;margin:.7rem 0 .3rem}
+.nhx-box input,.nhx-box select{width:100%;padding:.7rem .9rem;border-radius:12px;color:#fff;background:#0a1a22;border:1px solid #1d3e49;font:600 1rem Cairo,sans-serif}
+.nhx-box input:focus,.nhx-box select:focus{outline:2px solid #5ff3e0;outline-offset:1px}
+.nhx-go{width:100%;margin-top:1rem;padding:.85rem;border-radius:14px;font:900 1rem Cairo,sans-serif;color:#041014;background:#5ff3e0;cursor:pointer}
+#nhx-out{display:none;margin-top:1rem;text-align:center}
+#nhx-out canvas{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid rgba(95,243,224,.3)}
+.nhx-row{display:flex;gap:8px;margin-top:.8rem}
+.nhx-row button{flex:1;padding:.7rem;border-radius:12px;font:800 .9rem Cairo,sans-serif;cursor:pointer;color:#041014;background:#ffc46e}
+.nhx-row button.alt{background:#6ec1ff}
+.nhx-x{float:left;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer}
+@media (max-width:640px){#nhx-dock{bottom:132px}.nhx-fb{font-size:.75rem;padding:.5rem .8rem}}
+@media print{#nhx-lamp,#nhx-dock,#nhx-modal{display:none!important}}
