@@ -515,6 +515,7 @@
                 <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6 font-bold text-sm text-slate-600 dark:text-slate-300">
                     <a href="#codeblue" class="cb-nav"><i></i>Code Blue</a>
                     <a href="#years-section" class="nav-link hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الفرق الدراسية</a>
+                    <a href="https://nursehubf2.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-link whitespace-nowrap hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">خطة الفرقة التانية<span class="sr-only"> (يفتح في تاب جديد)</span></a>
                     <a href="#books-section" class="nav-link nav-books hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الكتب والمراجع</a>
                     <a href="#summaries-section" class="nav-link nav-summaries hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الملخصات الذكية</a>
                     <a href="#videos-section" class="nav-link nav-videos hover:text-medical-600 dark:hover:text-medical-400 transition-colors py-2">الشرح والعملي</a>
@@ -558,6 +559,9 @@
             <a href="#codeblue" class="mobile-link cb-nav cb-nav-m"><i></i>Code Blue — مريض بيتدهور قدامك</a>
             <a href="#years-section" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-700/60 hover:text-medical-700 dark:hover:text-medical-400 transition-colors">
                 <i class="fa-solid fa-graduation-cap ml-2 text-medical-600 dark:text-medical-400 w-5"></i> الفرق الدراسية
+            </a>
+            <a href="https://nursehubf2.vercel.app/" target="_blank" rel="noopener noreferrer" class="mobile-link block px-4 py-3 min-h-[44px] rounded-xl font-bold text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-700/60 hover:text-medical-700 dark:hover:text-medical-400 transition-colors">
+                <i class="fa-solid fa-calendar-check ml-2 text-medical-600 dark:text-medical-400 w-5" aria-hidden="true"></i> خطة الفرقة التانية<span class="sr-only"> (يفتح في تاب جديد)</span>
             </a>
             <a href="#books-section" class="nav-books mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 dark:text-slate-200 hover:bg-medical-50 dark:hover:bg-slate-700/60 hover:text-medical-700 dark:hover:text-medical-400 transition-colors">
                 <i class="fa-solid fa-book-medical ml-2 text-medical-600 dark:text-medical-400 w-5"></i> الكتب والمراجع
@@ -661,6 +665,78 @@
     </section>
 
     <section id="vitals" class="vitals" aria-label="مؤشرات المنصة"><div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4"><div class="vital" style="--c:#5ff3e0"><div class="vital-label"><i></i>الملخصات</div><div class="vital-num" id="vit-summaries">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.2s"/></svg></div><div class="vital" style="--c:#7dd87f"><div class="vital-label"><i></i>الكتب</div><div class="vital-num" id="vit-books">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.8s"/></svg></div><div class="vital" style="--c:#ffb347"><div class="vital-label"><i></i>الفيديوهات</div><div class="vital-num" id="vit-videos">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:3.5s"/></svg></div><div class="vital" style="--c:#ff7a7a"><div class="vital-label"><i></i>أسئلة الطلاب</div><div class="vital-num" id="vit-questions">--</div><svg viewBox="0 0 300 40" preserveAspectRatio="none" class="vital-trace" aria-hidden="true"><path pathLength="1000" d="M0 24H60L68 24L74 8L82 36L88 24H150L158 24L164 8L172 36L178 24H300" style="animation-duration:4.1s"/></svg></div></div></section>
+
+    <!-- خطة مذاكرة الفرقة التانية (قسم ترويجي) -->
+    <style>
+      #year2-plan .y2-shine{position:relative;overflow:hidden;isolation:isolate}
+      #year2-plan .y2-shine::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+        background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);
+        transform:translateX(-130%);}
+      @media (prefers-reduced-motion:no-preference){
+        #year2-plan .y2-shine::after{animation:y2Shine 3.6s ease-in-out 1.2s infinite}
+        #year2-plan .y2-feat{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+        #year2-plan .y2-feat:hover{transform:translateY(-2px)}
+      }
+      @keyframes y2Shine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+      @media (prefers-reduced-motion:reduce){#year2-plan .y2-shine::after{display:none}}
+    </style>
+    <section id="year2-plan" aria-labelledby="year2-title" class="scroll-mt-24 py-14 lg:py-20 bg-gradient-to-b from-white via-medical-50/70 to-white dark:from-darkbg-900 dark:via-darkbg-800 dark:to-darkbg-900 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-darkbg-800 border border-medical-200 dark:border-medical-800 shadow-xl shadow-medical-600/10 dark:shadow-black/30 p-6 sm:p-10">
+                <!-- زخرفة: رقم الفرقة (للتوضيح البصري فقط) -->
+                <div aria-hidden="true" class="pointer-events-none select-none absolute -left-4 -top-6 sm:-left-2 sm:-top-8 font-black text-[9rem] sm:text-[12rem] leading-none text-medical-600/[0.07] dark:text-medical-400/[0.08]">٢</div>
+
+                <div class="relative">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-extrabold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-400/10 dark:text-amber-300 dark:border-amber-400/40">
+                        خاص بالفرقة التانية <span role="img" aria-label="قبعة التخرج">🎓</span>
+                    </span>
+
+                    <h2 id="year2-title" class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-slate-900 dark:text-white">
+                        ٣٤ يوم وتفرح بتعبك <span role="img" aria-label="سماعة طبية">🩺</span>
+                    </h2>
+
+                    <p class="mt-4 text-base sm:text-lg leading-8 text-slate-700 dark:text-slate-300 font-semibold max-w-3xl">
+                        جدول مذاكرة ذكي لامتحانات الفرقة التانية تمريض، من ١٤ ديسمبر لحد آخر امتحان يوم ١٦ يناير: مهام كل يوم، ومراجعة متباعدة، ومتابعة تقدمك.
+                    </p>
+
+                    <p class="mt-3 text-sm sm:text-base leading-7 text-slate-600 dark:text-slate-400">
+                        <b class="text-medical-800 dark:text-medical-300">يغطي:</b> تمريض البالغين، اللغة الإنجليزية ٢، التغذية التطبيقية، أساسيات الباثولوجي، الأمراض الباطنة، ومهارات التواصل في التمريض.
+                    </p>
+
+                    <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <li class="y2-feat flex items-center gap-3 rounded-2xl p-3.5 bg-medical-50 dark:bg-darkbg-900 border border-medical-100 dark:border-medical-900">
+                            <span class="shrink-0 w-11 h-11 rounded-xl bg-white dark:bg-darkbg-800 border border-medical-200 dark:border-medical-800 flex items-center justify-center text-xl" role="img" aria-label="ساعة إيقاف">⏱</span>
+                            <span class="font-bold leading-7 text-slate-800 dark:text-slate-100">اختار ٢ أو ٣ أو ٤ ساعات والجدول يتظبط لوحده</span>
+                        </li>
+                        <li class="y2-feat flex items-center gap-3 rounded-2xl p-3.5 bg-medical-50 dark:bg-darkbg-900 border border-medical-100 dark:border-medical-900">
+                            <span class="shrink-0 w-11 h-11 rounded-xl bg-white dark:bg-darkbg-800 border border-medical-200 dark:border-medical-800 flex items-center justify-center text-xl" role="img" aria-label="شعلة">🔥</span>
+                            <span class="font-bold leading-7 text-slate-800 dark:text-slate-100">سلسلة أيام وشارات إنجاز</span>
+                        </li>
+                        <li class="y2-feat flex items-center gap-3 rounded-2xl p-3.5 bg-medical-50 dark:bg-darkbg-900 border border-medical-100 dark:border-medical-900">
+                            <span class="shrink-0 w-11 h-11 rounded-xl bg-white dark:bg-darkbg-800 border border-medical-200 dark:border-medical-800 flex items-center justify-center text-xl" role="img" aria-label="مسجد">🕌</span>
+                            <span class="font-bold leading-7 text-slate-800 dark:text-slate-100">تنبيه قبل كل صلاة</span>
+                        </li>
+                        <li class="y2-feat flex items-center gap-3 rounded-2xl p-3.5 bg-medical-50 dark:bg-darkbg-900 border border-medical-100 dark:border-medical-900">
+                            <span class="shrink-0 w-11 h-11 rounded-xl bg-white dark:bg-darkbg-800 border border-medical-200 dark:border-medical-800 flex items-center justify-center text-xl" role="img" aria-label="تقويم">📅</span>
+                            <span class="font-bold leading-7 text-slate-800 dark:text-slate-100">ملف تذكيرات يرنّ على موبايلك</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8">
+                        <a href="https://nursehubf2.vercel.app/" target="_blank" rel="noopener noreferrer"
+                           class="btn-spring y2-shine group w-full sm:w-auto min-h-[56px] px-8 py-4 rounded-2xl bg-gradient-to-l from-medical-700 to-medical-600 hover:from-medical-800 hover:to-medical-700 text-white font-extrabold text-xl shadow-xl shadow-medical-600/25 hover:shadow-medical-600/40 inline-flex items-center justify-center gap-3">
+                            <span>افتح خطة الفرقة التانية</span>
+                            <span aria-hidden="true" class="inline-block transition-transform group-hover:-translate-x-1.5">←</span>
+                            <span class="sr-only">(يفتح في تاب جديد)</span>
+                        </a>
+                        <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                            مواعيد الامتحانات المكتوبة في الجدول لازم تتأكد منها من جدول الكلية الرسمي.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Code Blue: مريض بيتدهور قدامك -->
     <section id="codeblue" class="cb" aria-label="Code Blue: لعبة قرارات طوارئ">
