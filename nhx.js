@@ -452,7 +452,7 @@
       c.fillStyle = T; c.font = "800 130px Cairo,sans-serif"; c.fillText(Array.from(name)[0] || "N", W / 2, 604);
 
       c.fillStyle = "#fff"; fit(c, name, W - 200, 96, 800); c.fillText(name, W / 2, 800);
-      c.fillStyle = "#cfe0e3"; c.font = "700 44px Cairo,sans-serif"; c.fillText(YEARS[yi] + " — تمريض بني سويف", W / 2, 874);
+      c.fillStyle = "#cfe0e3"; c.font = "700 44px Cairo,sans-serif"; c.fillText(YEARS[yi] + "", W / 2, 874);
 
       var lv = level(streak);
       c.font = "900 46px Cairo,sans-serif"; var bw = c.measureText(lv).width + 90;
@@ -466,7 +466,7 @@
       c.fillText("NH-" + String(hash(name + yi) % 900000 + 100000), W * 0.7, 1162);
       c.fillText(streak + " 🔥", W * 0.3, 1162);
 
-      c.fillStyle = "#6f8a90"; c.font = "700 30px Cairo,sans-serif"; c.fillText("مبادرة طلابية — كلية التمريض، جامعة بني سويف", W / 2, 1262);
+      c.fillStyle = "#6f8a90"; c.font = "700 30px Cairo,sans-serif"; c.fillText("مبادرة طلابية لطلاب التمريض", W / 2, 1262);
       c.fillStyle = "#9fb8bd"; c.font = "700 28px 'Readex Pro',sans-serif"; c.fillText(location.host || "nursehub", W / 2, 1304);
     }
 
@@ -486,7 +486,7 @@
     $("nhx-sh").addEventListener("click", function () {
       blob(function (b) {
         var f = new File([b], "NurseHub-card.png", { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "NurseHub", text: "بطاقتي على NurseHub — تمريض بني سويف" }).catch(function () {});
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "NurseHub", text: "بطاقتي على NurseHub" }).catch(function () {});
         else $("nhx-dl").click();
       });
     });
